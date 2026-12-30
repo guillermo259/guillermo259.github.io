@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Idioma: el elegido con el enlace o, si no, el del navegador. Solo redirige la página en inglés -->
+<script>(l=>{const me=document.documentElement.lang,en=me==="en",from=document.referrer.split("?")[0],own=(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>x==="es"||x==="en")||"en",picked=from===l.origin+"/es/"||from==="https://ggermo.dev/";let want=own;try{if(picked)me===own?localStorage.removeItem("lang"):localStorage.lang=me;want=localStorage.lang||own}catch{}if(en&&!picked&&want==="es"&&performance.getEntriesByType("navigation")[0]?.type!=="back_forward")l.replace("/es/"+l.search+l.hash)})(location)</script>
 <title>Open source games and tools | Guillermo Hernández</title>
 <meta name="description" content="Eight open source projects by Guillermo Hernández: browser games, desktop apps and tools for design, images and AI agents. Try them or read the code.">
 <link rel="canonical" href="https://lab.ggermo.dev/">

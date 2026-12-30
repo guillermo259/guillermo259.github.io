@@ -25,6 +25,12 @@ Los juegos y herramientas se publican desde sus propios repositorios y aparecen 
 
 La cuadrícula tiene cuatro columnas. Una tarjeta con la clase `wide` ocupa dos.
 
+## Idioma
+
+Las páginas en inglés llevan a su versión `/es/` si el navegador está en español. Si el visitante cambia de idioma con el enlace, se recuerda su elección. Las páginas en español nunca redirigen, para que los enlaces directos y los buscadores lleguen a ellas.
+
+El código está al principio del `<head>` de cada página.
+
 ## Temas
 
 Sus colores están copiados al principio de `style.css`. Si cambias uno en `site/style.css`, en la rama `portafolio`, cámbialo también aquí.
