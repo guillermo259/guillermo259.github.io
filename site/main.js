@@ -1,6 +1,9 @@
 (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const es = document.documentElement.lang === 'es';
+const t = (english, spanish) => (es ? spanish : english);
+const locale = t('en-US', 'es-US');
 const MAIL = 'guillermoH259@gmail.com';
 const LINKS = {
   github: 'https://github.com/guillermo259',
@@ -20,7 +23,7 @@ function flash(btn, text) {
 }
 
 /* ---------- GitHub activity (real data, or nothing) ---------- */
-const plural = (n) => `${n.toLocaleString('en-US')} contribution${n === 1 ? '' : 's'}`;
+const plural = (n) => `${n.toLocaleString('en-US')} ${t('contribution', n === 1 ? 'contribución' : 'contribuciones')}${!es && n !== 1 ? 's' : ''}`;
 fetch('https://github-contributions-api.jogruber.de/v4/guillermo259?y=last')
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(({ contributions: days }) => {
@@ -39,14 +42,15 @@ fetch('https://github-contributions-api.jogruber.de/v4/guillermo259?y=last')
     if (innerWidth > 640) heat.style.gridTemplateColumns = `repeat(${weeks}, 1fr)`;
     const total = days.reduce((n, d) => n + d.count, 0);
     heat.setAttribute('role', 'img');
-    heat.setAttribute('aria-label', `Calendar of ${plural(total)} on GitHub in the last year`);
+    heat.setAttribute('aria-label', t(`Calendar of ${plural(total)} on GitHub in the last year`, `Calendario con ${plural(total)} en GitHub en el último año`));
     heat.hidden = false;
-    $('#heat-text').firstChild.textContent = `${plural(total)} in the last year. See them on `;
+    $('#heat-text').firstChild.textContent = t(`${plural(total)} in the last year. See them on `, `${plural(total)} en el último año. Míralas en `);
   })
   .catch(() => {});
 
 /* ---------- Verse of the day ---------- */
-const VERSES = [
+// Same order in both lists. English text: King James Version
+const VERSES_ES = [
   ["Filipenses 4:13", "Todo lo puedo en Cristo que me fortalece.", "Fortaleza"],
   ["Salmos 23:1", "El Señor es mi pastor; nada me faltará.", "Confianza"],
   ["Jeremías 29:11", "Porque yo sé los planes que tengo para vosotros —declara el Señor— planes de bienestar y no de calamidad, para daros un futuro y una esperanza.", "Esperanza"],
@@ -68,6 +72,28 @@ const VERSES = [
   ["Mateo 6:33", "Mas buscad primeramente el reino de Dios y su justicia, y todas estas cosas os serán añadidas.", "Prioridad"],
   ["1 Pedro 5:7", "Echando toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.", "Cuidado"]
 ];
+const VERSES = es ? VERSES_ES : [
+  ["Philippians 4:13", "I can do all things through Christ which strengtheneth me.", "Strength"],
+  ["Psalm 23:1", "The LORD is my shepherd; I shall not want.", "Trust"],
+  ["Jeremiah 29:11", "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.", "Hope"],
+  ["Proverbs 3:5-6", "Trust in the LORD with all thine heart; and lean not unto thine own understanding. In all thy ways acknowledge him, and he shall direct thy paths.", "Wisdom"],
+  ["Isaiah 40:31", "But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.", "Renewal"],
+  ["Joshua 1:9", "Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.", "Courage"],
+  ["Romans 8:28", "And we know that all things work together for good to them that love God, to them who are the called according to his purpose.", "Purpose"],
+  ["Psalm 46:1", "God is our refuge and strength, a very present help in trouble.", "Protection"],
+  ["Matthew 11:28", "Come unto me, all ye that labour and are heavy laden, and I will give you rest.", "Peace"],
+  ["Psalm 119:105", "Thy word is a lamp unto my feet, and a light unto my path.", "Guidance"],
+  ["Proverbs 16:3", "Commit thy works unto the LORD, and thy thoughts shall be established.", "Success"],
+  ["2 Timothy 1:7", "For God hath not given us the spirit of fear; but of power, and of love, and of a sound mind.", "Power"],
+  ["1 Corinthians 16:14", "Let all your things be done with charity.", "Love"],
+  ["Hebrews 11:1", "Now faith is the substance of things hoped for, the evidence of things not seen.", "Faith"],
+  ["Psalm 37:4", "Delight thyself also in the LORD; and he shall give thee the desires of thine heart.", "Joy"],
+  ["John 14:27", "Peace I leave with you, my peace I give unto you: not as the world giveth, give I unto you. Let not your heart be troubled, neither let it be afraid.", "Peace"],
+  ["Colossians 3:23", "And whatsoever ye do, do it heartily, as to the Lord, and not unto men;", "Dedication"],
+  ["Psalm 118:24", "This is the day which the LORD hath made; we will rejoice and be glad in it.", "Gratitude"],
+  ["Matthew 6:33", "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.", "Priority"],
+  ["1 Peter 5:7", "Casting all your care upon him; for he careth for you.", "Care"]
+];
 const now = new Date();
 const day = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
 const today = day % VERSES.length;
@@ -82,19 +108,16 @@ function showVerse(i) {
 }
 showVerse(today);
 $('#vctl').hidden = $('#v-all').hidden = false;
-$('#vctl').addEventListener('click', async (e) => {
-  const v = e.target.dataset.v;
-  if (!v) return;
-  if (v === 'copy') flash(e.target, (await copy(verseText())) ? 'Copied' : 'Copy failed');
-  else showVerse(v === '0' ? today : verse + Number(v));
+$('#vctl').addEventListener('click', (e) => {
+  if (e.target.dataset.v) showVerse(verse + Number(e.target.dataset.v));
 });
 VERSES.forEach(([ref, , theme], i) => {
   const li = document.createElement('li');
   const b = document.createElement('button');
-  const t = document.createElement('span');
+  const about = document.createElement('span');
   b.type = 'button';
-  t.textContent = ` ${theme}`;
-  b.append(ref, t);
+  about.textContent = ` ${theme}`;
+  b.append(ref, about);
   b.onclick = () => { showVerse(i); $('#v-all').open = false; $('.verse').scrollIntoView({ block: 'nearest' }); };
   li.append(b);
   $('#v-list').append(li);
@@ -102,26 +125,31 @@ VERSES.forEach(([ref, , theme], i) => {
 
 /* ---------- Contact ---------- */
 $('#copy-mail').hidden = false;
-$('#copy-mail').onclick = async (e) => flash(e.currentTarget, (await copy(MAIL)) ? 'Copied' : 'Copy failed');
-const form = $('#form');
+$('#copy-mail').onclick = async (e) => flash(e.currentTarget, (await copy(MAIL)) ? t('Copied', 'Copiado') : t('Copy failed', 'No se pudo copiar'));
+const form = $('#form'), nameField = $('#f-name');
 form.noValidate = true;
-const required = $$('[required]', form);
-function check(f) {
-  const msg = f.validity.valueMissing || !f.value.trim() ? 'Fill in this field.'
-    : f.validity.typeMismatch ? 'Use a format like name@example.com.' : '';
-  $('#' + f.getAttribute('aria-describedby')).textContent = msg;
-  f.setAttribute('aria-invalid', String(!!msg));
-  return !msg;
+$$('.js', form).forEach((el) => { el.hidden = false; });
+const topic = () => $('[name=text]:checked', form);
+function check(field, ok, message) {
+  $('#' + (field.getAttribute('aria-describedby') || 'e-topic')).textContent = ok ? '' : message;
+  if (field === nameField) field.setAttribute('aria-invalid', String(!ok));
+  return ok;
 }
-required.forEach((f) => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
+const checkTopic = () => check($('[name=text]', form), topic(), t('Choose a topic.', 'Elige un tema.'));
+const checkName = () => check(nameField, nameField.value.trim(), t('Write your name.', 'Escribe tu nombre.'));
+$('.chips').addEventListener('change', checkTopic);
+nameField.addEventListener('input', () => { if (nameField.getAttribute('aria-invalid') === 'true') checkName(); });
 form.addEventListener('submit', (e) => {
   e.preventDefault();
-  const bad = required.filter((f) => !check(f));
-  if (bad.length) return bad[0].focus();
-  const d = new FormData(form);
-  const body = [...d].map(([k, v]) => (k === 'Message' ? `\n${v}` : `${k}: ${v}`)).join('\n');
-  location.href = `mailto:${MAIL}?subject=${encodeURIComponent(`New project: ${d.get('Scope')}`)}&body=${encodeURIComponent(body)}`;
-  $('#form-note').textContent = `Your email app should open now. If it does not, write to ${MAIL}.`;
+  const topicOk = checkTopic(), nameOk = checkName();
+  if (!topicOk) return $('[name=text]', form).focus();
+  if (!nameOk) return nameField.focus();
+  const hello = topic().value.replace('Guillermo, ', () => `Guillermo, ${t("I'm", 'soy')} ${nameField.value.trim()}. `);
+  const text = [hello.replace('. quiero', '. Quiero'), $('#f-msg').value.trim()].filter(Boolean).join('\n\n');
+  const url = `${form.action}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener');
+  const link = Object.assign(document.createElement('a'), { href: url, textContent: t('Open it here', 'Ábrelo aquí') });
+  $('#form-note').replaceChildren(t('WhatsApp did not open? ', '¿No se abrió WhatsApp? '), link, '.');
 });
 
 /* ---------- Shell ---------- */
@@ -130,16 +158,29 @@ const dirs = sections.filter((s) => s.dataset.dir);
 const files = $$('[data-file]');
 const cli = $('#cli'), out = $('#out'), panel = $('#panel'), toggle = $('#toggle');
 const wide = matchMedia('(min-width: 60rem)');
+const small = matchMedia('(max-width: 40rem)');
+const touch = matchMedia('(pointer: coarse)');
+const shell = $('#shell');
 const filesIn = (s) => $$('[data-file]', s).map((f) => f.dataset.file);
-const ALIAS = { stack: 'tech-stack', updates: 'changelog', blog: 'changelog' };
+// Section names work in both languages
+const ALIAS = { 'tech-stack': 'stack', tecnologias: 'stack', proyectos: 'projects', articulos: 'articles', changelog: 'articles', blog: 'articles', opiniones: 'reviews', recomendaciones: 'reviews', habilidades: 'skills', contacto: 'contact' };
 let here = sections[0];
 let past = [], cursor = 0;
 
 function setOpen(open) {
   panel.hidden = !open;
-  toggle.hidden = !open;
+  toggle.hidden = !open && !small.matches;
   if (open) out.scrollTop = out.scrollHeight;
 }
+// On phones the terminal stays behind a button
+function setTerm(on) {
+  shell.classList.toggle('on', on);
+  $('#term').setAttribute('aria-expanded', String(on));
+  setOpen(on && small.matches && out.childElementCount > 0);
+  if (on) cli.focus({ preventScroll: true });
+}
+$('#term').onclick = () => setTerm(true);
+small.addEventListener('change', () => setTerm(false));
 function print(text, cls) {
   const line = document.createElement('div');
   if (cls) line.className = cls;
@@ -172,20 +213,20 @@ addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End|Tab| )/.test(e.k
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', () => { pinned = sections.find((s) => `#${s.id}` === a.hash) || null; locate(); }));
 
 function go(el, hash) {
-  setOpen(false);
-  if (matchMedia('(pointer: coarse)').matches) cli.blur();
+  setTerm(false);
+  if (touch.matches) cli.blur();
   if (hash) history.replaceState(null, '', hash);
   pinned = el.closest('[data-dir]');
   el.scrollIntoView({ block: 'start' });
   locate();
 }
-const clean = (p) => p.toLowerCase().replace(/^~\/?|^\.\/|^\//, '').replace(/\/$/, '');
+const clean = (p) => p.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^~\/?|^\.\/|^\//, '').replace(/\/$/, '');
 function findDir(arg) {
   const p = clean(arg);
-  if (['', '..', 'home', 'about'].includes(p)) return sections[0];
+  if (['', '..', 'home', 'about', 'inicio'].includes(p)) return sections[0];
   if (p === '.') return here;
   const name = p.replace(/^\.\.\//, '');
-  return dirs.find((s) => s.dataset.dir === (ALIAS[name] || name));
+  return dirs.find((s) => s.id === (ALIAS[name] || name));
 }
 function findFile(arg) {
   const parts = clean(arg).split('/');
@@ -205,17 +246,18 @@ $$('.files').forEach((box) => {
   const tui = document.createElement('div');
   tui.className = 'tiles tui';
   tui.innerHTML = '<div class="win list"><p class="title"></p><div role="tablist" aria-orientation="vertical"></div><p class="count"></p></div>';
-  $('.title', tui).textContent = section.dataset.dir;
+  const heading = $('h2', section).textContent;
+  $('.title', tui).textContent = heading;
   const list = $('[role=tablist]', tui);
-  list.setAttribute('aria-label', section.dataset.dir);
+  list.setAttribute('aria-label', heading);
   const pick = (n, focus) => {
     const at = Math.max(0, Math.min(items.length - 1, n));
-    tabs.forEach((t, i) => {
-      t.setAttribute('aria-selected', String(i === at));
-      t.tabIndex = i === at ? 0 : -1;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === at));
+      tab.tabIndex = i === at ? 0 : -1;
       panes[i].hidden = i !== at;
     });
-    $('.count', tui).textContent = `${at + 1} of ${items.length}`;
+    $('.count', tui).textContent = `${at + 1} ${t('of', 'de')} ${items.length}`;
     lists.get(section).at = at;
     if (focus) tabs[at].focus({ preventScroll: true });
   };
@@ -227,7 +269,7 @@ $$('.files').forEach((box) => {
     tab.id = `tab-${id}`;
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', `pane-${id}`);
-    tab.append(d.dataset.file, Object.assign($('.kind', d).cloneNode(true), { className: 'k' }));
+    tab.append(Object.assign(document.createElement('span'), { textContent: $('h3', d).textContent }), Object.assign($('.kind', d).cloneNode(true), { className: 'k' }));
     tab.onclick = () => pick(i);
     const pane = document.createElement('div');
     pane.className = 'win pane';
@@ -235,7 +277,7 @@ $$('.files').forEach((box) => {
     pane.tabIndex = 0;
     pane.setAttribute('role', 'tabpanel');
     pane.setAttribute('aria-labelledby', tab.id);
-    const title = Object.assign(document.createElement('p'), { className: 'title', textContent: d.dataset.file });
+    const title = Object.assign(document.createElement('p'), { className: 'title', textContent: $('.kind', d).textContent });
     pane.append(title, $('h3', d).cloneNode(true), $('.sum', d).cloneNode(true), $('.doc', d).cloneNode(true));
     d._pick = () => pick(i);
     tabs.push(tab);
@@ -261,17 +303,16 @@ const root = document.documentElement;
 function setTheme(name) {
   root.dataset.theme = name;
   try { localStorage.theme = name; } catch {}
-  $('#theme').textContent = name;
-  $('#theme').setAttribute('aria-label', `Theme: ${name}. Switch to the next one`);
+  $('#theme').setAttribute('aria-label', t(`Theme: ${name}. Switch to the next one`, `Tema: ${name}. Cambiar al siguiente`));
   $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 const nextTheme = () => setTheme(THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]);
 setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : THEMES[0]);
-$('#theme').hidden = $('#menu').hidden = $('#clock').hidden = false;
+$('#theme').hidden = $('#menu').hidden = $('#clock').hidden = $('#term').hidden = false;
 $('#theme').onclick = nextTheme;
 
 /* ---------- Clock: the time where Guillermo works ---------- */
-const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+const clock = new Intl.DateTimeFormat(locale, { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' });
 const tick = () => { $('#clock').textContent = `Doral, ${clock.format(new Date())}`; };
 tick();
 setInterval(tick, 10000);
@@ -279,22 +320,30 @@ setInterval(tick, 10000);
 /* ---------- Launcher ---------- */
 const launcher = $('#launcher'), q = $('#q'), hits = $('#hits');
 const ENTRIES = [
-  ...sections.map((s, i) => [s.dataset.dir ? `${s.dataset.dir}/` : 'home', `workspace ${i + 1}`, () => go(s, `#${s.id}`)]),
-  ...files.map((f) => [f.dataset.file, $('h3', f).textContent, () => openFile(f)]),
-  ...THEMES.map((t) => [t, 'theme', () => setTheme(t)]),
-  ...Object.entries(LINKS).map(([n, url]) => [n, 'opens in a new tab', () => window.open(url, '_blank', 'noopener')]),
+  ...sections.map((s, i) => [s.id === 'home' ? t('Home', 'Inicio') : $('h2', s).textContent, `${t('section', 'sección')} ${i + 1}`, () => go(s, `#${s.id}`)]),
+  ...files.map((f) => [$('h3', f).textContent, $('.kind', f).textContent, () => openFile(f)]),
+  [t('Español', 'English'), t('language', 'idioma'), () => $('#lang').click()],
+  ...THEMES.map((name) => [name, t('theme', 'tema'), () => setTheme(name)]),
+  ...Object.entries(LINKS).map(([n, url]) => [n, t('opens in a new tab', 'se abre en otra pestaña'), () => window.open(url, '_blank', 'noopener')]),
 ];
 let found = [], sel = 0;
 function mark(n) {
   sel = found.length ? (n + found.length) % found.length : 0;
   [...hits.children].forEach((li, i) => li.setAttribute('aria-selected', String(i === sel)));
   const li = found.length ? hits.children[sel] : null;
-  if (li) { q.setAttribute('aria-activedescendant', li.id); li.scrollIntoView({ block: 'nearest' }); }
+  if (li) {
+    q.setAttribute('aria-activedescendant', li.id);
+    // Scroll the list only: scrollIntoView would also move the page
+    const box = hits.getBoundingClientRect(), row = li.getBoundingClientRect();
+    if (row.top < box.top) hits.scrollTop -= box.top - row.top;
+    else if (row.bottom > box.bottom) hits.scrollTop += row.bottom - box.bottom;
+  }
   else q.removeAttribute('aria-activedescendant');
 }
 function search() {
-  const words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-  found = ENTRIES.filter(([a, b]) => words.every((w) => `${a} ${b}`.toLowerCase().includes(w)));
+  const plain = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const words = plain(q.value).split(/\s+/).filter(Boolean);
+  found = ENTRIES.filter(([a, b]) => words.every((w) => plain(`${a} ${b}`).includes(w)));
   hits.replaceChildren(...found.map(([a, b], i) => {
     const li = document.createElement('li');
     li.id = `hit-${i}`;
@@ -304,7 +353,7 @@ function search() {
     return li;
   }));
   if (!found.length) {
-    const li = Object.assign(document.createElement('li'), { textContent: 'No matches. Try "projects".' });
+    const li = Object.assign(document.createElement('li'), { textContent: t('No matches. Try "projects".', 'Sin resultados. Prueba "proyectos".') });
     li.setAttribute('role', 'option');
     li.setAttribute('aria-disabled', 'true');
     hits.append(li);
@@ -317,13 +366,16 @@ function launch(i) {
   found[i][2]();
 }
 function openLauncher() {
-  setOpen(false);
+  setTerm(false);
   q.value = '';
   launcher.showModal();
   search();
-  q.focus();
+  hits.scrollTop = 0;
+  // On touch screens, focusing the search would open the keyboard over the menu
+  (touch.matches ? launcher : q).focus({ preventScroll: true });
 }
 $('#menu').onclick = openLauncher;
+$('#shut').onclick = () => launcher.close();
 q.addEventListener('input', search);
 q.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); mark(sel + (e.key === 'ArrowDown' ? 1 : -1)); }
@@ -332,62 +384,64 @@ q.addEventListener('keydown', (e) => {
 launcher.addEventListener('click', (e) => { if (e.target === launcher) launcher.close(); });
 let keysOn = true;
 
+const NODIR = t('no such directory', 'no existe el directorio'), TRY = t('Try', 'Prueba');
 const COMMANDS = {
-  help: ['list the commands', () => {
+  help: [t('list the commands', 'muestra los comandos'), () => {
     const width = 10;
     for (const [name, [about]] of Object.entries(COMMANDS)) if (about) print(name.padEnd(width) + about);
-    print('\nKeys: 1-7 workspaces, j and k move in a list, t theme, / prompt, Ctrl+K menu.');
+    print(t('\nKeys: 1-7 sections, j and k move in a list, t theme, / prompt, Ctrl+K menu.', '\nTeclas: 1-7 secciones, j y k se mueven en una lista, t tema, / terminal, Ctrl+K menú.'));
   }],
-  ls: ['list what is here', (arg = '') => {
+  ls: [t('list what is here', 'muestra lo que hay aquí'), (arg = '') => {
     if (arg.startsWith('-')) arg = '';
     const dir = arg ? findDir(arg) : here;
-    if (!dir) return fail(`ls: ${arg}: no such directory`);
+    if (!dir) return fail(`ls: ${arg}: ${NODIR}`);
     if (dir === sections[0]) return print(dirs.map((d) => d.dataset.dir + '/').join('\n'));
     const names = filesIn(dir);
     const items = names.length ? names
       : dir.id === 'stack' ? $$('tbody th', dir).map((t) => t.textContent)
-      : dir.id === 'contact' ? ['email', ...Object.keys(LINKS)]
+      : dir.id === 'contact' ? ['whatsapp', 'email', ...Object.keys(LINKS)]
       : $$(dir.id === 'reviews' ? 'figcaption b' : 'h3', dir).map((t) => t.textContent);
     print(items.join('\n'));
   }],
-  cd: ['go to a section, as in cd projects', (arg = '') => {
+  cd: [t('go to a section, as in cd projects', 'va a una sección, como cd proyectos'), (arg = '') => {
     const dir = findDir(arg);
     if (dir) return go(dir, `#${dir.id}`);
-    fail(findFile(arg) ? `cd: ${arg}: not a directory. Try cat ${arg}` : `cd: ${arg}: no such directory. Try ls ~`);
+    fail(findFile(arg) ? `cd: ${arg}: ${t('not a directory. Try', 'no es un directorio. Prueba')} cat ${arg}` : `cd: ${arg}: ${NODIR}. ${TRY} ls ~`);
   }],
-  cat: ['open a file, as in cat keyboard-site.md', (arg) => {
-    if (!arg) return fail('cat: name a file. Try ls projects');
+  cat: [t('open a file, as in cat keyboard-site.md', 'abre un archivo, como cat keyboard-site.md'), (arg) => {
+    if (!arg) return fail(t('cat: name a file. Try ls projects', 'cat: indica un archivo. Prueba ls proyectos'));
     const f = findFile(arg);
     if (f) return openFile(f);
-    fail(findDir(arg) ? `cat: ${arg}: is a directory. Try cd ${arg}` : `cat: ${arg}: no such file`);
+    fail(findDir(arg) ? `cat: ${arg}: ${t('is a directory. Try', 'es un directorio. Prueba')} cd ${arg}` : `cat: ${arg}: ${t('no such file', 'no existe el archivo')}`);
   }],
-  open: ['visit github, twitter or linkedin', (arg = '') => {
+  open: [t('visit github, twitter or linkedin', 'visita github, twitter o linkedin'), (arg = '') => {
     const url = LINKS[arg.toLowerCase()];
-    if (!url) return fail(`open: choose ${Object.keys(LINKS).join(', ')}`);
+    if (!url) return fail(`open: ${t('choose', 'elige')} ${Object.keys(LINKS).join(', ')}`);
     window.open(url, '_blank', 'noopener');
     print(url);
   }],
-  theme: ['change colors, as in theme nord', (name) => {
+  theme: [t('change colors, as in theme nord', 'cambia los colores, como theme nord'), (name) => {
     if (!name) { nextTheme(); return print(root.dataset.theme); }
-    if (!THEMES.includes(name)) return fail(`theme: choose ${THEMES.join(', ')}`);
+    if (!THEMES.includes(name)) return fail(`theme: ${t('choose', 'elige')} ${THEMES.join(', ')}`);
     setTheme(name);
     print(name);
   }],
-  keys: ['turn single-key shortcuts on or off', (v) => {
-    if (v !== 'on' && v !== 'off') return print(`Shortcuts are ${keysOn ? 'on' : 'off'}. Type keys ${keysOn ? 'off' : 'on'} to change that.`);
+  keys: [t('turn single-key shortcuts on or off', 'activa o desactiva los atajos de una tecla'), (v) => {
+    if (v !== 'on' && v !== 'off') return print(t(`Shortcuts are ${keysOn ? 'on' : 'off'}. Type keys ${keysOn ? 'off' : 'on'} to change that.`, `Los atajos están ${keysOn ? 'activos' : 'desactivados'}. Escribe keys ${keysOn ? 'off' : 'on'} para cambiarlo.`));
     keysOn = v === 'on';
-    print(`Shortcuts are ${v}.`);
+    print(t(`Shortcuts are ${v}.`, `Atajos ${keysOn ? 'activos' : 'desactivados'}.`));
   }],
-  whoami: ['who is behind this', () => print(`Guillermo Hernández\n${$('#role').textContent}`)],
-  fortune: ['print a random verse', () => { showVerse(Math.floor(Math.random() * VERSES.length)); print(verseText()); }],
-  hire: ['start a project', () => { go($('#contact'), '#contact'); $('#f-name').focus({ preventScroll: true }); }],
-  history: ['show past commands', () => print(past.map((c, i) => `${String(i + 1).padStart(3)}  ${c}`).join('\n'))],
-  clear: ['clear the output', () => { out.replaceChildren(); }],
+  whoami: [t('who is behind this', 'quién está detrás de esto'), () => print(`Guillermo Hernández\n${$('#role').textContent}`)],
+  fortune: [t('print a random verse', 'muestra un versículo al azar'), () => { showVerse(Math.floor(Math.random() * VERSES.length)); print(verseText()); }],
+  lang: [t('switch to Spanish', 'cambia a inglés'), () => $('#lang').click()],
+  hire: [t('start a WhatsApp chat', 'inicia una conversación por WhatsApp'), () => { go($('#contact'), '#contact'); $('[name=text]').focus({ preventScroll: true }); }],
+  history: [t('show past commands', 'muestra los comandos anteriores'), () => print(past.map((c, i) => `${String(i + 1).padStart(3)}  ${c}`).join('\n'))],
+  clear: [t('clear the output', 'limpia la salida'), () => { out.replaceChildren(); }],
   pwd: ['', () => print(here.dataset.dir ? `/home/ggermo/${here.dataset.dir}` : '/home/ggermo')],
   date: ['', () => print(new Date().toString())],
   echo: ['', (...a) => print(a.join(' '))],
-  exit: ['', () => { setOpen(false); cli.blur(); }],
-  sudo: ['', () => fail('ggermo is not in the sudoers file. This incident will be reported.')],
+  exit: ['', () => { setTerm(false); cli.blur(); }],
+  sudo: ['', () => fail(t('ggermo is not in the sudoers file. This incident will be reported.', 'ggermo no está en el archivo sudoers. Se informará de este incidente.'))],
 };
 
 function run(raw) {
@@ -405,7 +459,7 @@ function run(raw) {
   const dir = findDir(key), file = findFile(key);
   if (dir) return COMMANDS.cd[1](key);
   if (file) return openFile(file);
-  fail(`${name}: command not found. Try help`);
+  fail(`${name}: ${t('command not found', 'comando no encontrado')}. ${TRY} help`);
 }
 
 function complete() {
@@ -447,13 +501,17 @@ cli.addEventListener('keydown', (e) => {
     cli.value = past[cursor] || '';
   }
 });
-$('#shell').addEventListener('keydown', (e) => {
+shell.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
+  if (small.matches) { setTerm(false); $('#term').focus(); return; }
   if (document.activeElement !== cli) cli.focus();
   setOpen(false);
 });
-toggle.onclick = () => { setOpen(false); cli.focus(); };
-document.addEventListener('pointerdown', (e) => { if (!$('#shell').contains(e.target)) setOpen(false); });
+toggle.onclick = () => {
+  if (small.matches) { setTerm(false); $('#term').focus(); }
+  else { setOpen(false); cli.focus(); }
+};
+document.addEventListener('pointerdown', (e) => { if (!shell.contains(e.target)) setTerm(false); });
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
@@ -463,13 +521,105 @@ document.addEventListener('keydown', (e) => {
   if (!keysOn || launcher.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select')) return;
   const ws = sections[Number(e.key) - 1];
   const list = wide.matches && lists.get(here);
-  if (e.key === '/') cli.focus();
+  if (e.key === '/') setTerm(true);
   else if (ws && e.key !== ' ') go(ws, `#${ws.id}`);
   else if (e.key === 't') nextTheme();
   else if (list && (e.key === 'j' || e.key === 'k')) list.pick(list.at + (e.key === 'j' ? 1 : -1));
   else return;
   e.preventDefault();
 });
-$('#shell').hidden = false;
+shell.hidden = false;
+
+/* ---------- Language: erase the screen, load the other page, write it again ---------- */
+// Highlights only paint over the text, so the layout and screen readers never notice
+const canType = 'highlights' in CSS && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function visibleText() {
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const found = [], range = new Range();
+  while (walk.nextNode()) {
+    const node = walk.currentNode;
+    if (!node.data.trim()) continue;
+    range.selectNodeContents(node);
+    const { top, bottom, width } = range.getBoundingClientRect();
+    if (width && bottom > 0 && top < innerHeight) found.push({ node, late: Math.max(0, top) / innerHeight });
+  }
+  return found;
+}
+function type(ms, erase) {
+  if (!canType) return Promise.resolve();
+  const lines = visibleText(), start = performance.now();
+  return new Promise((done) => {
+    const frame = () => {
+      const p = Math.min(1, (performance.now() - start) / ms);
+      const untyped = new Highlight(), caret = new Highlight();
+      caret.priority = 1;
+      for (const { node, late } of lines) {
+        // Lines further down start later, like a terminal printing
+        const own = Math.max(0, Math.min(1, p * 1.6 - late * 0.6));
+        const at = Math.round(node.length * (erase ? 1 - own : own));
+        if (at >= node.length) continue;
+        const rest = new Range();
+        rest.setStart(node, at);
+        rest.setEnd(node, node.length);
+        untyped.add(rest);
+        if (own > 0 && own < 1) {
+          const block = new Range();
+          block.setStart(node, at);
+          block.setEnd(node, at + 1);
+          caret.add(block);
+        }
+      }
+      CSS.highlights.set('untyped', untyped);
+      CSS.highlights.set('caret', caret);
+      root.classList.remove('wait');
+      if (p < 1) requestAnimationFrame(frame); else done();
+    };
+    frame();
+  });
+}
+function typed() {
+  if (canType) CSS.highlights.clear();
+  root.classList.remove('retype', 'wait');
+}
+const lang = $('#lang');
+let switching = false;
+lang.addEventListener('click', async (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (switching) return;
+  switching = true;
+  // Keep the reader's place, open items and anything typed in the form
+  const state = {
+    id: here.id,
+    top: here.getBoundingClientRect().top,
+    open: files.map((f) => f.open),
+    picks: [...lists.values()].map((l) => l.at),
+    topic: $$('[name=text]', form).indexOf(topic()),
+    name: nameField.value,
+    msg: $('#f-msg').value,
+  };
+  try { sessionStorage.retype = JSON.stringify(state); } catch {}
+  root.classList.add('retype');
+  await type(350, true);
+  location.href = lang.href;
+});
+// Coming back with the browser's back button
+addEventListener('pageshow', (e) => { if (e.persisted) { switching = false; typed(); } });
+
+let saved = null;
+try { saved = JSON.parse(sessionStorage.retype || 'null'); sessionStorage.removeItem('retype'); } catch {}
+if (saved) {
+  files.forEach((f, i) => { f.open = saved.open[i]; });
+  [...lists.values()].forEach((l, i) => l.pick(saved.picks[i]));
+  if (saved.topic >= 0) $$('[name=text]', form)[saved.topic].checked = true;
+  nameField.value = saved.name;
+  $('#f-msg').value = saved.msg;
+  const section = document.getElementById(saved.id);
+  if (section.id !== 'home') history.replaceState(null, '', `#${section.id}`);
+  scrollTo({ top: section.getBoundingClientRect().top + scrollY - saved.top, behavior: 'instant' });
+  pinned = section;
+  lang.focus({ preventScroll: true, focusVisible: false });
+  document.fonts.ready.then(() => type(1000)).then(typed);
+} else typed();
 locate();
 })();

@@ -1,0 +1,68 @@
+<div align="center">
+
+<img src="favicon.png" width="88" alt="Logo de Guillermo Hernández">
+
+# Guillermo Hernández
+
+**Desarrollador full-stack en Doral, Florida**
+
+[Ver en español](https://guillermo259.github.io/es/) · [View in English](https://guillermo259.github.io/) · [WhatsApp](https://wa.me/17866227875) · [LinkedIn](https://linkedin.com/in/guillermo-hernandez)
+
+<img src="site/og-es.png" width="800" alt="Portada del portafolio: un escritorio de terminal con el texto Ayudo a crecer a los negocios con software a medida, SEO y automatización">
+
+</div>
+
+Portafolio con proyectos, experiencia, artículos y recomendaciones. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o escribiendo comandos.
+
+## Qué incluye
+
+- **Dos idiomas.** Cada uno tiene su propia dirección. Al cambiar, la pantalla se borra y se vuelve a escribir.
+- **Terminal de verdad.** Autocompleta con `Tab` y guarda el historial. En el teléfono se abre con el botón `>_`.
+- **Cinco temas:** ggermo, tokyo-night, catppuccin, gruvbox y nord.
+- **Contacto por WhatsApp** con el mensaje ya escrito.
+- **Actividad real de GitHub** del último año.
+
+## Cómo moverse
+
+| Comando | Qué hace |
+| --- | --- |
+| `help` | Muestra todos los comandos |
+| `ls` | Lista lo que hay en la sección |
+| `cd proyectos` | Va a una sección |
+| `cat keyboard-site.md` | Abre un proyecto o artículo |
+| `theme nord` | Cambia los colores |
+| `lang` | Cambia el idioma |
+| `hire` | Va al formulario de WhatsApp |
+
+| Tecla | Qué hace |
+| --- | --- |
+| `1` a `7` | Cambia de sección |
+| `j` y `k` | Baja y sube en una lista |
+| `t` | Cambia de tema |
+| `/` | Va a la terminal |
+| `Ctrl` + `K` | Abre el menú |
+
+## Verlo en tu equipo
+
+Es HTML, CSS y JavaScript sin dependencias ni compilación. Solo necesitas un servidor local:
+
+```bash
+git clone https://github.com/guillermo259/guillermo259.github.io.git
+cd guillermo259.github.io
+python -m http.server 8080
+```
+
+Luego abre <http://localhost:8080>.
+
+## Estructura
+
+```text
+index.html         Página en inglés
+es/index.html      Página en español
+site/style.css     Estilos y temas
+site/main.js       Terminal, menú, idioma y formulario
+site/og*.png       Imágenes para compartir en redes
+sitemap.xml        Las dos páginas, para los buscadores
+```
+
+> Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro.
