@@ -1,51 +1,39 @@
-<div align="center">
+# Directorio open source
 
-<img src="favicon.png" width="88" alt="Logo de Guillermo Hernández">
+[lab.ggermo.dev](https://lab.ggermo.dev/es/) reúne los juegos y herramientas open source de Guillermo Hernández en una cuadrícula. Está en español e inglés y tiene los cinco temas de [ggermo.dev](https://ggermo.dev/es/).
 
-# Guillermo Hernández
+<img src="img/og-es.png" width="800" alt="Cuadrícula con las ilustraciones de los ocho proyectos open source">
 
-**Desarrollador full-stack en Doral, Florida**
+## Las dos ramas
 
-[Ver en español](https://ggermo.dev/es/) · [View in English](https://ggermo.dev/) · [WhatsApp](https://wa.me/17866227875) · [LinkedIn](https://linkedin.com/in/guillermo-hernandez)
+| Rama | Sitio | Cómo se publica |
+| --- | --- | --- |
+| `main` (esta) | [lab.ggermo.dev](https://lab.ggermo.dev/) | Sola, con cada push, en GitHub Pages |
+| [`portafolio`](https://github.com/guillermo259/guillermo259.github.io/tree/portafolio) | [ggermo.dev](https://ggermo.dev/) | A mano, en Cloudflare Pages |
 
-<img src="site/og-es.png" width="800" alt="Portada del portafolio: un escritorio de terminal con el texto Ayudo a crecer a los negocios con software a medida, SEO y automatización">
+> **No las fusiones entre sí.** Son dos sitios distintos y uno reemplazaría al otro.
 
-</div>
+Los juegos y herramientas se publican desde sus propios repositorios y aparecen en el mismo dominio, por ejemplo `lab.ggermo.dev/genesis/`.
 
-Portafolio con proyectos, casos de éxito, experiencia y reseñas de clientes. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
+## Añadir un proyecto
 
-## Qué incluye
+1. Copia una tarjeta en `index.html` y `es/index.html`. Cambia los textos, los enlaces y la ilustración.
+2. Añádelo también a los datos estructurados (`ld+json`) de las dos páginas y actualiza el número de proyectos en la descripción.
+3. Dale en `style.css` el color de fondo de su ilustración: `--c`. El resto lo pone el tema.
+4. Haz commit y push. Se publica en unos minutos.
+5. Añádelo en la rama `portafolio` y ejecuta allí `node scripts/seo.mjs`, que avisa si los dos sitios no listan los mismos proyectos.
 
-- **Dos idiomas.** Cada uno tiene su propia dirección. Al cambiar, la pantalla se borra y se vuelve a escribir.
-- **Terminal de verdad.** Autocompleta con `Tab` y guarda el historial. Aparece en computadoras; en teléfonos y tabletas se navega con el menú.
-- **Cinco temas:** ggermo, tokyo-night, catppuccin, gruvbox y nord.
-- **Contacto por WhatsApp** con el mensaje ya escrito.
-- **Actividad real de GitHub** del último año.
+La cuadrícula tiene cuatro columnas. Una tarjeta con la clase `wide` ocupa dos.
 
-## Cómo moverse
+## Temas
 
-| Comando | Qué hace |
-| --- | --- |
-| `help` | Muestra todos los comandos |
-| `ls` | Lista lo que hay en la sección |
-| `cd proyectos` | Va a una sección |
-| `cd casos` | Abre una pestaña de proyectos |
-| `cat servio.md` | Abre un proyecto o caso |
-| `theme nord` | Cambia los colores |
-| `lang` | Cambia el idioma |
-| `hire` | Va al formulario de WhatsApp |
+Sus colores están copiados al principio de `style.css`. Si cambias uno en `site/style.css`, en la rama `portafolio`, cámbialo también aquí.
 
-| Tecla | Qué hace |
-| --- | --- |
-| `1` a `6` | Cambia de sección |
-| `j` y `k` | Baja y sube en una lista |
-| `t` | Cambia de tema |
-| `/` | Va a la terminal |
-| `Ctrl` + `K` | Abre el menú |
+Al entrar desde el portafolio, el directorio abre con el tema que tenías puesto.
 
 ## Verlo en tu equipo
 
-Es HTML, CSS y JavaScript sin dependencias ni compilación. Solo necesitas un servidor local:
+Es HTML, CSS y JavaScript, sin dependencias ni compilación:
 
 ```bash
 git clone https://github.com/guillermo259/guillermo259.github.io.git
@@ -53,39 +41,9 @@ cd guillermo259.github.io
 python -m http.server 8080
 ```
 
-Luego abre <http://localhost:8080>.
+Luego abre <http://localhost:8080>. Los enlaces a los juegos solo funcionan en línea.
 
-## Estructura
+## Archivos que no debes borrar
 
-```text
-index.html         Página en inglés
-es/index.html      Página en español
-site/style.css     Estilos y temas
-site/main.js       Terminal, menú, idioma y formulario
-site/bg-terminal.js Fondo animado de la portada
-site/og*.png       Imágenes para compartir en redes
-404.html           Página de error
-sitemap.xml        Las dos páginas, para los buscadores
-robots.txt         Permisos para buscadores y asistentes de IA
-llms.txt           Resumen para asistentes de IA (lo genera el script)
-_headers           Cabeceras de Cloudflare Pages
-scripts/seo.mjs    Genera y comprueba los datos para buscadores
-docs/              Guías
-lab/               Directorio de proyectos open source (lab.ggermo.dev)
-```
-
-> Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro y ejecuta `node scripts/seo.mjs`.
->
-> La sección de artículos está desactivada. Para recuperarla, quita los comentarios que rodean la sección y su enlace del menú.
->
-> Los productos y casos de JG Digital Studio enlazan a `https://jg-digital-studio.pages.dev`. Cuando la agencia estrene su dominio definitivo, reemplaza esa dirección en los dos archivos y en `scripts/seo.mjs`.
-
-## Guías
-
-- [SEO y GEO](docs/seo-geo.md): qué se hizo, cómo mantenerlo, cómo publicar y qué falta.
-- [Directorio open source](docs/lab.md): cómo añadir un proyecto y publicar `lab.ggermo.dev`.
-- [Reseñas de Google](docs/resenas-google.md): cómo mostrarlas en vivo.
-
-## Créditos
-
-El fondo de la portada es una adaptación de Faulty Terminal, de [React Bits](https://reactbits.dev) ([licencia](site/react-bits-LICENSE.md)).
+- `CNAME`: mantiene el dominio `lab.ggermo.dev`.
+- `.nojekyll`: hace que GitHub publique los archivos tal cual.
