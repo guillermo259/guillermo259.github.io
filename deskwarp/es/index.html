@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskWarp: convierte cualquier web en una app de escritorio</title>
+<meta name="description" content="App libre para Linux y Windows. Cada sitio web tiene su propia ventana, su icono en la barra de tareas y un perfil de navegación aparte.">
+<link rel="canonical" href="https://lab.ggermo.dev/deskwarp/es/">
+<link rel="alternate" hreflang="en" href="https://lab.ggermo.dev/deskwarp/">
+<link rel="alternate" hreflang="es" href="https://lab.ggermo.dev/deskwarp/es/">
+<link rel="alternate" hreflang="x-default" href="https://lab.ggermo.dev/deskwarp/">
+<meta name="theme-color" content="#0E0F12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lab.ggermo.dev/deskwarp/es/">
+<meta property="og:title" content="DeskWarp: convierte cualquier web en una app de escritorio">
+<meta property="og:description" content="App libre para Linux y Windows. Cada sitio web tiene su propia ventana, su icono en la barra de tareas y un perfil de navegación aparte.">
+<meta property="og:image" content="https://lab.ggermo.dev/deskwarp/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preload" href="../assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script src="../app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DeskWarp","description":"App libre para Linux y Windows. Cada sitio web tiene su propia ventana, su icono en la barra de tareas y un perfil de navegación aparte.","url":"https://lab.ggermo.dev/deskwarp/es/","inLanguage":"es","operatingSystem":"Linux, Windows","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/guillermo259/DeskWarp","downloadUrl":"https://github.com/guillermo259/DeskWarp/releases/latest","author":{"@type":"Person","name":"Guillermo Hernández","url":"https://ggermo.dev/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./" aria-label="DeskWarp, inicio"><img src="../assets/logo.webp" alt="" width="32" height="30">DeskWarp</a>
+  <a href="../" hreflang="en" lang="en">English</a>
+  <a href="https://github.com/guillermo259/DeskWarp">GitHub</a>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap hero">
+  <h1>Dale a esa pestaña su propia <em>ventana.</em></h1>
+  <div class="lead">
+    <p>DeskWarp convierte cualquier web en una app de escritorio para Linux y Windows, con su icono y su sesión.</p>
+    <div class="actions"><a class="btn primary" href="#install">Descargar <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a><a class="btn " href="https://github.com/guillermo259/DeskWarp">Ver el código <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></div>
+  </div>
+  <div class="demo" role="group" aria-label="Demostración interactiva">
+    <div class="tabs" role="group" aria-label="Pestañas del navegador">
+      <button type="button" class="tab" data-app="gmail" data-name="Gmail" style="--c:#c5362c" aria-pressed="false" disabled><i aria-hidden="true">G</i>Gmail</button>
+      <button type="button" class="tab" data-app="whatsapp" data-name="WhatsApp" style="--c:#0f7a55" aria-pressed="true" disabled><i aria-hidden="true">W</i>WhatsApp</button>
+      <button type="button" class="tab" data-app="calendar" data-name="Calendar" style="--c:#1d5fd0" aria-pressed="false" disabled><i aria-hidden="true">C</i>Calendar</button>
+      <button type="button" class="tab" data-app="notion" data-name="Notion" style="--c:#55575e" aria-pressed="false" disabled><i aria-hidden="true">N</i>Notion</button>
+      <button type="button" class="tab" data-app="github" data-name="GitHub" style="--c:#6e40c9" aria-pressed="false" disabled><i aria-hidden="true">G</i>GitHub</button>
+      <button type="button" class="tab" data-app="youtube" data-name="YouTube" style="--c:#b00020" aria-pressed="false" disabled><i aria-hidden="true">Y</i>YouTube</button>
+    </div>
+    <div class="desk">
+      <p class="empty" hidden>Pulsa una pestaña para darle una ventana.</p>
+      <div class="win" data-app="gmail" style="--c:#c5362c;--i:0;--row:0"><div class="bar"><i aria-hidden="true">G</i>Gmail<button type="button" aria-label="Cerrar Gmail">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:80%"></s><s style="--w:55%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win open" data-app="whatsapp" style="--c:#0f7a55;--i:1;--row:1"><div class="bar"><i aria-hidden="true">W</i>WhatsApp<button type="button" aria-label="Cerrar WhatsApp">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:76%"></s><s style="--w:60%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="calendar" style="--c:#1d5fd0;--i:2;--row:0"><div class="bar"><i aria-hidden="true">C</i>Calendar<button type="button" aria-label="Cerrar Calendar">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:72%"></s><s style="--w:65%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="notion" style="--c:#55575e;--i:3;--row:1"><div class="bar"><i aria-hidden="true">N</i>Notion<button type="button" aria-label="Cerrar Notion">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:68%"></s><s style="--w:70%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="github" style="--c:#6e40c9;--i:4;--row:0"><div class="bar"><i aria-hidden="true">G</i>GitHub<button type="button" aria-label="Cerrar GitHub">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:64%"></s><s style="--w:75%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="youtube" style="--c:#b00020;--i:5;--row:1"><div class="bar"><i aria-hidden="true">Y</i>YouTube<button type="button" aria-label="Cerrar YouTube">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:60%"></s><s style="--w:80%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+    </div>
+    <div class="dock" aria-hidden="true"><img src="../assets/logo.webp" alt="" width="32" height="30"><i class="" data-app="gmail" style="--c:#c5362c">G</i><i class="open" data-app="whatsapp" style="--c:#0f7a55">W</i><i class="" data-app="calendar" style="--c:#1d5fd0">C</i><i class="" data-app="notion" style="--c:#55575e">N</i><i class="" data-app="github" style="--c:#6e40c9">G</i><i class="" data-app="youtube" style="--c:#b00020">Y</i></div>
+    <p role="status" class="skip" data-open="% ya tiene su propia ventana." data-closed="% volvió a las pestañas."></p>
+  </div>
+  <p class="note">Demostración simplificada: pulsa cualquier pestaña.</p>
+</div>
+<section><div class="wrap">
+  <h2>Lo que gana cada sitio al salir del navegador</h2>
+  <ul class="rows">
+    <li><h3>Su propia ventana y su icono</h3><p>Aparece en la barra de tareas como una app más y dejas de buscarlo entre pestañas.</p></li>
+    <li><h3>Su propio perfil</h3><p>Cookies, almacenamiento y caché van aparte. Dos cuentas del mismo servicio pueden seguir abiertas. En Linux, las ventanas emergentes de inicio de sesión son la excepción y pueden compartir cookies.</p></li>
+    <li><h3>Un acceso en tu menú</h3><p>Abre el sitio directamente, sin cargar antes el panel de DeskWarp.</p></li>
+    <li><h3>Tu CSS y tu JavaScript</h3><p>Cambia el aspecto o el comportamiento de un sitio y define tu User-Agent. Añade scripts solo a sitios de confianza.</p></li>
+  </ul>
+</div></section>
+<section><div class="wrap">
+  <h2>Un panel para todas</h2><p>Escribe la dirección y DeskWarp completa el nombre y el icono cuando puede.</p>
+  <div class="shots">
+    <figure><img src="../assets/dashboard.webp" alt="Panel de DeskWarp con seis WebApps en cuadrícula" width="1160" height="760" loading="lazy"><figcaption>El panel: crear, buscar, editar y borrar.</figcaption></figure>
+    <figure><img src="../assets/new-webapp.webp" alt="Diálogo de DeskWarp para crear una WebApp" width="1160" height="760" loading="lazy"><figcaption>Una WebApp nueva pide un nombre y una dirección.</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>WhatsApp Web, medido de las dos formas</h2><p>El mismo sitio como app de DeskWarp y como app de Chrome, en un equipo con Linux.</p>
+  <table>
+    <thead><tr><th scope="col">Medida</th><th scope="col">DeskWarp</th><th scope="col">App de Chrome</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RAM (PSS)</th><td class="win-v">1,0 GB</td><td>1,4 GB</td></tr>
+      <tr><th scope="row">CPU en reposo, % de un núcleo</th><td>17–34 %</td><td class="win-v">9–17 %</td></tr>
+      <tr><th scope="row">Tiempo de CPU, primer minuto</th><td class="win-v">50 s</td><td>83 s</td></tr>
+      <tr><th scope="row">Aplicación en disco</th><td class="win-v">11 MB</td><td>470 MB</td></tr>
+      <tr><th scope="row">Datos de WhatsApp en disco</th><td class="win-v">235 MB</td><td>677 MB</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">Medido el 29 de diciembre de 2026 con DeskWarp 1.0.0-beta. DeskWarp usa además el WebKitGTK del sistema. La cifra de RAM supone Chrome cerrado: si ya navegas con él, añadir ahí WhatsApp probablemente gaste menos memoria. <a href="https://github.com/guillermo259/DeskWarp#performance">Cómo se midió</a> (en inglés)</p>
+</div></section>
+<section id="install"><div class="wrap">
+  <h2>Instálalo</h2><p>Gratis y con licencia MIT. Sin cuenta.</p>
+  <div class="get">
+    <div><h3>Linux</h3><p>Para sistemas de 64 bits basados en Debian y Ubuntu.</p><code>sudo apt install ./DeskWarp_*_amd64.deb</code><a class="btn primary" href="https://github.com/guillermo259/DeskWarp/releases/latest">Descargar el .deb <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></div>
+    <div><h3>Windows</h3><p>Para Windows de 64 bits con WebView2. El instalador no está firmado, así que SmartScreen puede avisarte. Falta probarlo a mano en un equipo Windows real.</p><a class="btn " href="https://github.com/guillermo259/DeskWarp/releases/latest">Descargar el instalador <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></div>
+  </div>
+</div></section>
+</main>
+<footer class="wrap">
+  <a href="/es/">Más proyectos en ./lab</a>
+  <a href="https://ggermo.dev/">De Guillermo Hernández</a>
+  <a href="https://github.com/guillermo259/DeskWarp">GitHub</a>
+</footer>
+</body>
+</html>
