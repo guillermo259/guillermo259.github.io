@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskWarp: turn any website into a desktop app</title>
+<meta name="description" content="Free, open source app for Linux and Windows. Each website gets its own window, taskbar icon and separate browsing profile.">
+<link rel="canonical" href="https://lab.ggermo.dev/deskwarp/">
+<link rel="alternate" hreflang="en" href="https://lab.ggermo.dev/deskwarp/">
+<link rel="alternate" hreflang="es" href="https://lab.ggermo.dev/deskwarp/es/">
+<link rel="alternate" hreflang="x-default" href="https://lab.ggermo.dev/deskwarp/">
+<meta name="theme-color" content="#0E0F12">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lab.ggermo.dev/deskwarp/">
+<meta property="og:title" content="DeskWarp: turn any website into a desktop app">
+<meta property="og:description" content="Free, open source app for Linux and Windows. Each website gets its own window, taskbar icon and separate browsing profile.">
+<meta property="og:image" content="https://lab.ggermo.dev/deskwarp/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DeskWarp","description":"Free, open source app for Linux and Windows. Each website gets its own window, taskbar icon and separate browsing profile.","url":"https://lab.ggermo.dev/deskwarp/","inLanguage":"en","operatingSystem":"Linux, Windows","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"codeRepository":"https://github.com/guillermo259/DeskWarp","downloadUrl":"https://github.com/guillermo259/DeskWarp/releases/latest","author":{"@type":"Person","name":"Guillermo Hernández","url":"https://ggermo.dev/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a class="brand" href="./" aria-label="DeskWarp, home"><img src="assets/logo.webp" alt="" width="32" height="30">DeskWarp</a>
+  <a href="es/" hreflang="es" lang="es">Español</a>
+  <a href="https://github.com/guillermo259/DeskWarp">GitHub</a>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap hero">
+  <h1>Give that tab its own <em>window.</em></h1>
+  <div class="lead">
+    <p>DeskWarp turns any website into a desktop app for Linux and Windows, with its own icon and its own sign&#8209;in.</p>
+    <div class="actions"><a class="btn primary" href="#install">Download <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a><a class="btn " href="https://github.com/guillermo259/DeskWarp">View the code <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></div>
+  </div>
+  <div class="demo" role="group" aria-label="Interactive demo">
+    <div class="tabs" role="group" aria-label="Browser tabs">
+      <button type="button" class="tab" data-app="gmail" data-name="Gmail" style="--c:#c5362c" aria-pressed="false" disabled><i aria-hidden="true">G</i>Gmail</button>
+      <button type="button" class="tab" data-app="whatsapp" data-name="WhatsApp" style="--c:#0f7a55" aria-pressed="true" disabled><i aria-hidden="true">W</i>WhatsApp</button>
+      <button type="button" class="tab" data-app="calendar" data-name="Calendar" style="--c:#1d5fd0" aria-pressed="false" disabled><i aria-hidden="true">C</i>Calendar</button>
+      <button type="button" class="tab" data-app="notion" data-name="Notion" style="--c:#55575e" aria-pressed="false" disabled><i aria-hidden="true">N</i>Notion</button>
+      <button type="button" class="tab" data-app="github" data-name="GitHub" style="--c:#6e40c9" aria-pressed="false" disabled><i aria-hidden="true">G</i>GitHub</button>
+      <button type="button" class="tab" data-app="youtube" data-name="YouTube" style="--c:#b00020" aria-pressed="false" disabled><i aria-hidden="true">Y</i>YouTube</button>
+    </div>
+    <div class="desk">
+      <p class="empty" hidden>Press a tab to give it a window.</p>
+      <div class="win" data-app="gmail" style="--c:#c5362c;--i:0;--row:0"><div class="bar"><i aria-hidden="true">G</i>Gmail<button type="button" aria-label="Close Gmail">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:80%"></s><s style="--w:55%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win open" data-app="whatsapp" style="--c:#0f7a55;--i:1;--row:1"><div class="bar"><i aria-hidden="true">W</i>WhatsApp<button type="button" aria-label="Close WhatsApp">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:76%"></s><s style="--w:60%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="calendar" style="--c:#1d5fd0;--i:2;--row:0"><div class="bar"><i aria-hidden="true">C</i>Calendar<button type="button" aria-label="Close Calendar">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:72%"></s><s style="--w:65%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="notion" style="--c:#55575e;--i:3;--row:1"><div class="bar"><i aria-hidden="true">N</i>Notion<button type="button" aria-label="Close Notion">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:68%"></s><s style="--w:70%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="github" style="--c:#6e40c9;--i:4;--row:0"><div class="bar"><i aria-hidden="true">G</i>GitHub<button type="button" aria-label="Close GitHub">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:64%"></s><s style="--w:75%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+      <div class="win" data-app="youtube" style="--c:#b00020;--i:5;--row:1"><div class="bar"><i aria-hidden="true">Y</i>YouTube<button type="button" aria-label="Close YouTube">×</button></div><div class="body" aria-hidden="true"><s></s><s style="--w:60%"></s><s style="--w:80%"></s><s style="--w:70%"></s><s style="--w:40%"></s></div></div>
+    </div>
+    <div class="dock" aria-hidden="true"><img src="assets/logo.webp" alt="" width="32" height="30"><i class="" data-app="gmail" style="--c:#c5362c">G</i><i class="open" data-app="whatsapp" style="--c:#0f7a55">W</i><i class="" data-app="calendar" style="--c:#1d5fd0">C</i><i class="" data-app="notion" style="--c:#55575e">N</i><i class="" data-app="github" style="--c:#6e40c9">G</i><i class="" data-app="youtube" style="--c:#b00020">Y</i></div>
+    <p role="status" class="skip" data-open="% now has its own window." data-closed="% went back to the tabs."></p>
+  </div>
+  <p class="note">A simplified demo: press any tab. The interface of DeskWarp is in Spanish.</p>
+</div>
+<section><div class="wrap">
+  <h2>What each site gets when it leaves the browser</h2>
+  <ul class="rows">
+    <li><h3>Its own window and icon</h3><p>It shows up on the taskbar as a separate app, so you stop hunting for it among tabs.</p></li>
+    <li><h3>Its own profile</h3><p>Cookies, storage and cache stay apart. Two accounts of the same service can stay signed in. On Linux, sign-in pop-ups are the exception and may share cookies.</p></li>
+    <li><h3>A shortcut in your menu</h3><p>Open the site directly, without loading the DeskWarp dashboard first.</p></li>
+    <li><h3>Your CSS and JavaScript</h3><p>Change how a site looks or behaves, and set a custom User-Agent. Only add scripts to sites you trust.</p></li>
+  </ul>
+</div></section>
+<section><div class="wrap">
+  <h2>One dashboard for all of them</h2><p>Type an address and DeskWarp fills in the name and icon when it can.</p>
+  <div class="shots">
+    <figure><img src="assets/dashboard.webp" alt="DeskWarp dashboard with six web apps in a grid" width="1160" height="760" loading="lazy"><figcaption>The dashboard: create, search, edit and delete.</figcaption></figure>
+    <figure><img src="assets/new-webapp.webp" alt="DeskWarp dialog for creating a new web app" width="1160" height="760" loading="lazy"><figcaption>A new web app takes a name and an address.</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>WhatsApp Web, measured both ways</h2><p>The same site as a DeskWarp app and as an installed Chrome app, on one Linux machine.</p>
+  <table>
+    <thead><tr><th scope="col">Measure</th><th scope="col">DeskWarp</th><th scope="col">Chrome app</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">RAM (PSS)</th><td class="win-v">1.0 GB</td><td>1.4 GB</td></tr>
+      <tr><th scope="row">Idle CPU, % of one core</th><td>17–34 %</td><td class="win-v">9–17 %</td></tr>
+      <tr><th scope="row">CPU time, first minute</th><td class="win-v">50 s</td><td>83 s</td></tr>
+      <tr><th scope="row">App on disk</th><td class="win-v">11 MB</td><td>470 MB</td></tr>
+      <tr><th scope="row">WhatsApp data on disk</th><td class="win-v">235 MB</td><td>677 MB</td></tr>
+    </tbody>
+  </table>
+  <p class="fine">Measured on 29 December 2026 with DeskWarp 1.0.0-beta. DeskWarp also uses the WebKitGTK already on your system. The RAM figure assumes Chrome is closed: if you already browse with it, adding WhatsApp there will likely cost less memory. <a href="https://github.com/guillermo259/DeskWarp#performance">How it was measured</a></p>
+</div></section>
+<section id="install"><div class="wrap">
+  <h2>Install it</h2><p>Free and MIT licensed. No account.</p>
+  <div class="get">
+    <div><h3>Linux</h3><p>For 64-bit Debian and Ubuntu based systems.</p><code>sudo apt install ./DeskWarp_*_amd64.deb</code><a class="btn primary" href="https://github.com/guillermo259/DeskWarp/releases/latest">Download the .deb <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></div>
+    <div><h3>Windows</h3><p>For 64-bit Windows with WebView2. The installer is not code-signed, so SmartScreen may warn you. Not yet checked by hand on real Windows hardware.</p><a class="btn " href="https://github.com/guillermo259/DeskWarp/releases/latest">Download the installer <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></span></a></div>
+  </div>
+</div></section>
+</main>
+<footer class="wrap">
+  <a href="/">More projects at ./lab</a>
+  <a href="https://ggermo.dev/">By Guillermo Hernández</a>
+  <a href="https://github.com/guillermo259/DeskWarp">GitHub</a>
+</footer>
+</body>
+</html>
