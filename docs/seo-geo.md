@@ -86,13 +86,13 @@ Lighthouse en móvil simulado, siempre en `https://ggermo.dev`. La columna «Ant
 | SEO | 69 | 100 | 100 |
 | Accesibilidad | 100 | 100 | 100 |
 | Buenas prácticas | 100 | 100 | 100 |
-| Rendimiento | 55 | 96 y 97 | 74 y 84 |
-| Aparece el contenido principal (LCP) | 4,1 s | 2,1 y 2,5 s | 2,6 s |
-| Bloqueo de la página (TBT) | 3480 ms | 0 y 100 ms | 480 y 980 ms |
-| Saltos de contenido (CLS) | 0 | 0,001 | 0,001 o menos |
+| Rendimiento | 55 | 97 y 99 | 99 |
+| Aparece el contenido principal (LCP) | 4,1 s | 1,8 s | 1,8 s |
+| Bloqueo de la página (TBT) | 3480 ms | 0 ms | 0 ms |
+| Saltos de contenido (CLS) | 0 | 0,001 o menos | 0 |
 
-- El objetivo de LCP es 2,5 s: el español lo cumple y el inglés lo roza.
-- El bloqueo venía del fondo animado, no del idioma: al crearse, la página esperaba a la tarjeta gráfica. Después de estas mediciones se pasó a un worker. En local, tres pruebas dieron 99 de rendimiento en los dos idiomas, con LCP de 1,8 s y bloqueo de 10 a 20 ms. Falta repetirlo en línea.
+- Se cumplen los objetivos: LCP de hasta 2,5 s y CLS de hasta 0,1.
+- El bloqueo venía del fondo animado: al crearse, la página esperaba a la tarjeta gráfica. Se corrigió dibujándolo en un worker.
 - No se ha medido en un teléfono real, ni en Safari o Firefox.
 
 ## Pendiente
