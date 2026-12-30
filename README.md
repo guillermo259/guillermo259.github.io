@@ -71,6 +71,7 @@ llms.txt           Resumen para asistentes de IA (lo genera el script)
 _headers           Cabeceras de Cloudflare Pages
 scripts/seo.mjs    Genera y comprueba los datos para buscadores
 docs/              Guías
+lab/               Directorio de proyectos open source (lab.ggermo.dev)
 ```
 
 > Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro y ejecuta `node scripts/seo.mjs`.
@@ -82,6 +83,7 @@ docs/              Guías
 ## Guías
 
 - [SEO y GEO](docs/seo-geo.md): qué se hizo, cómo mantenerlo, cómo publicar y qué falta.
+- [Directorio open source](docs/lab.md): cómo añadir un proyecto y publicar `lab.ggermo.dev`.
 - [Reseñas de Google](docs/resenas-google.md): cómo mostrarlas en vivo.
 
 ## Créditos

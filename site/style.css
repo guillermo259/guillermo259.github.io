@@ -107,6 +107,7 @@ td:nth-child(2){white-space:nowrap}
 .groups [aria-selected=true]{background:var(--brand);color:var(--on-brand)}
 .group-title:not(.sr){margin:1.5rem .25rem .75rem;color:var(--amber)}
 .links{display:flex;flex-wrap:wrap;gap:.5rem 2rem}
+.all{margin:1.25rem .25rem 0}
 
 /* Files: accordion on small screens, list and preview on wide ones */
 .tui{display:none}

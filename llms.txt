@@ -32,8 +32,11 @@ I help businesses grow through custom software, SEO and automation.
 
 - [Génesis](https://guillermo259.github.io/genesis/): An incremental game about terraforming Mars, made to play with one hand.
 - [Aurea Pax](https://guillermo259.github.io/Aurea-Pax/): A Roman city builder about roads, supply chains and a growing colony.
+- [StickerStats](https://guillermo259.github.io/ss/): Works out what it really costs to complete a sticker album.
+- [Planeta Lo-Fi](https://guillermo259.github.io/planetalofi/): A lo-fi radio that everyone hears at the same time, on a 3D globe.
 - [ChromaToken](https://guillermo259.github.io/chromatoken/): Turns a color palette into a design system ready for production.
 - [DeskWarp](https://github.com/guillermo259/DeskWarp/releases/latest): Turns any website into a desktop app with its own window and icon.
+- [JammmOptimizer](https://github.com/guillermo259/jammmoptimizer/releases/latest): Compresses whole image folders with a single command.
 - [localSkills](https://github.com/guillermo259/localSkills): Instructions that teach an AI agent to do a task step by step, without skipping anything.
 
 ## Skills

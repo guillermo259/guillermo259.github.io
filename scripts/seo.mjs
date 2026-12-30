@@ -161,6 +161,10 @@ for (const { file, url, f, html } of parsed) {
   is(ld['@graph'].length === 5, 'datos estructurados incompletos');
 }
 expect(['products', 'cases', 'code', 'stack'].every((k) => parsed[0].f[k].length === parsed[1].f[k].length), 'las dos páginas no tienen los mismos elementos');
+for (const [i, file] of ['lab/index.html', 'lab/es/index.html'].entries()) {
+  const lab = all(read(file), /<h2>([\s\S]*?)<\/h2>/g).map(text).sort().join(', ');
+  expect(lab === parsed[i].f.code.map((p) => p.name).sort().join(', '), `${file}: no lista los mismos proyectos open source que ${PAGES[i].file}`);
+}
 expect(read('robots.txt').includes(`Sitemap: ${SITE}sitemap.xml`), 'robots.txt no indica el sitemap');
 
 if (errors.length) { console.error(errors.map((e) => `✗ ${e}`).join('\n')); process.exit(1); }

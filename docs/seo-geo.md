@@ -103,7 +103,7 @@ Lighthouse en móvil simulado, siempre en `https://ggermo.dev`. La columna «Ant
 - [ ] **Dar de alta el sitio en Google Search Console** y enviar `https://ggermo.dev/sitemap.xml`.
 - [ ] **Hacer lo mismo en Bing Webmaster Tools.**
 - [ ] **Decidir si quiere analítica.** Hoy no hay ninguna.
-- [ ] **Elegir una licencia** para Génesis, Aurea Pax, ChromaToken y localSkills, como ya tiene DeskWarp. Sin ella, nadie tiene permiso claro para reutilizarlos.
+- [ ] **Elegir una licencia** para Génesis, Aurea Pax, StickerStats, Planeta Lo-Fi, ChromaToken y localSkills, como ya tienen DeskWarp y JammmOptimizer. Sin ella, nadie tiene permiso claro para reutilizarlos.
 
 ### Después de publicar
 
