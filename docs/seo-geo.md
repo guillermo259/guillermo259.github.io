@@ -19,7 +19,7 @@ Todo lo de la tabla está publicado en `https://ggermo.dev`, que ya puede aparec
 | Imagen para compartir | Una por idioma, de 1200 × 630 | `site/og.png` y `site/og-es.png` |
 | `noindex` | Solo en `gg.jg-local.com` y `*.pages.dev`, para no duplicar el sitio | `_headers` |
 | Página de error | Una dirección que no existe devuelve un 404 real, no la portada | `404.html` |
-| Rendimiento | El fondo animado se prepara en segundo plano, después de cargar la página | `site/bg-terminal.js` y `site/main.js` |
+| Rendimiento | El fondo animado se dibuja en un worker, fuera del hilo de la página | `site/bg-terminal.js` y `site/main.js` |
 | Enlaces externos | Se abren en otra pestaña, con una flecha y aviso para lectores de pantalla | Los dos HTML y `site/style.css` |
 
 ## Mantenimiento
@@ -92,7 +92,7 @@ Lighthouse en móvil simulado, siempre en `https://ggermo.dev`. La columna «Ant
 | Saltos de contenido (CLS) | 0 | 0,001 | 0,001 o menos |
 
 - El objetivo de LCP es 2,5 s: el español lo cumple y el inglés lo roza.
-- El bloqueo varía mucho entre pruebas. En inglés viene de `main.js`, y no se ha encontrado la causa.
+- El bloqueo venía del fondo animado, no del idioma: al crearse, la página esperaba a la tarjeta gráfica. Después de estas mediciones se pasó a un worker. En local, tres pruebas dieron 99 de rendimiento en los dos idiomas, con LCP de 1,8 s y bloqueo de 10 a 20 ms. Falta repetirlo en línea.
 - No se ha medido en un teléfono real, ni en Safari o Firefox.
 
 ## Pendiente

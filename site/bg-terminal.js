@@ -561,14 +561,10 @@ const read = ({
     dpr
   });
 
-export default async function mount(host, options) {
-  const containerRef = { current: host };
-  const canvasRef = { current: host.querySelector('canvas') };
-  const wakeRef = { current: null };
+// Draws on a canvas and knows nothing about the page: it runs in a worker, or in the page as a fallback
+async function engine(canvas, options, state) {
   const settingsRef = { current: read(options) };
-  const container = containerRef.current;
-  const canvas = canvasRef.current;
-  const gl = canvas?.getContext('webgl2', {
+  const gl = canvas.getContext('webgl2', {
     alpha: true,
     premultipliedAlpha: true,
     // Skip it without a graphics card: drawing it by software freezes the page
@@ -577,7 +573,7 @@ export default async function mount(host, options) {
     depth: false,
     stencil: false
   });
-  if (!container || !canvas || !gl) return null;
+  if (!gl) return null;
   const [cellShader, mainShader] = await Promise.all([link(gl, CELL_FRAGMENT), link(gl, MAIN_FRAGMENT)]);
   if (!cellShader || !mainShader) return null;
   const cu = cellShader.uniforms;
@@ -605,7 +601,7 @@ export default async function mount(host, options) {
   });
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
-  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const { reduce } = state;
   const view = { width: 1, height: 1, ratio: 1, columns: 1 };
   const cells = { x: 0, y: 0, w: 1, h: 1, key: '' };
   const pointer = { x: 0.5, y: 0.5, inside: false };
@@ -622,7 +618,7 @@ export default async function mount(host, options) {
   let introClock = settingsRef.current.pageLoadAnimation && !reduce ? 0 : 1;
   let raf = 0;
   let last = 0;
-  let visible = true;
+  let visible = state.visible;
   let quiet = 0;
 
   const layoutCells = s => {
@@ -730,9 +726,9 @@ export default async function mount(host, options) {
 
   const resize = () => {
     const s = settingsRef.current;
-    view.width = Math.max(1, container.clientWidth);
-    view.height = Math.max(1, container.clientHeight);
-    view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+    view.width = Math.max(1, state.width);
+    view.height = Math.max(1, state.height);
+    view.ratio = Math.min(s.dpr || state.ratio, 2);
     view.columns = Math.min(1, view.width / view.height / 1.5);
     canvas.width = Math.max(1, Math.round(view.width * view.ratio));
     canvas.height = Math.max(1, Math.round(view.height * view.ratio));
@@ -744,7 +740,7 @@ export default async function mount(host, options) {
 
   const frame = now => {
     raf = 0;
-    if (!visible || document.hidden) return;
+    if (!visible) return;
     const s = settingsRef.current;
     const dt = last ? clamp((now - last) / 1000, 0.001, 1 / 20) : 1 / 60;
     last = now;
@@ -774,88 +770,100 @@ export default async function mount(host, options) {
 
   function wake() {
     quiet = 0;
-    if (!raf && visible && !document.hidden) {
+    if (!raf && visible) {
       last = 0;
       raf = requestAnimationFrame(frame);
     }
   }
 
+  resize();
+  return (type, data) => {
+    if (type === 'options') settingsRef.current = read(data);
+    else if (type === 'size') {
+      Object.assign(state, data);
+      return resize();
+    } else if (type === 'visible') visible = data;
+    else if (type === 'pointer') Object.assign(pointer, data);
+    else if (type === 'click') {
+      if (reduce || !settingsRef.current.clickEffect) return;
+      clicks.set([data.x, data.y, clock, 1], clickIndex * 4);
+      clickIndex = (clickIndex + 1) % MAX_CLICKS;
+    }
+    wake();
+  };
+}
+
+// In the page: mount(host, options) draws on the canvas inside host. Returns null without WebGL.
+export default async function mount(host, options) {
+  let canvas = host.querySelector('canvas');
+  const size = () => ({ width: host.clientWidth, height: host.clientHeight, ratio: devicePixelRatio || 1 });
+  const state = { ...size(), visible: !document.hidden, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  let send = null;
+
+  // Creating the WebGL context waits for the graphics card, so do it outside the page's thread
+  if (window.Worker && canvas.transferControlToOffscreen) {
+    const spare = canvas.cloneNode();
+    try {
+      const worker = new Worker(import.meta.url, { type: 'module' });
+      const ready = new Promise(done => {
+        worker.onmessage = event => done(event.data);
+        worker.onerror = () => done(false);
+      });
+      const offscreen = canvas.transferControlToOffscreen();
+      worker.postMessage(['start', { canvas: offscreen, options, state }], [offscreen]);
+      if (await ready) send = (type, data) => worker.postMessage([type, data]);
+      else worker.terminate();
+    } catch {}
+    if (!send) {
+      canvas.replaceWith(spare);
+      canvas = spare;
+    }
+  }
+  send ??= await engine(canvas, options, state);
+  if (!send) {
+    canvas.remove();
+    return null;
+  }
+
+  let onScreen = true;
+  let inside = false;
   const locate = event => {
-    const rect = container.getBoundingClientRect();
+    const rect = host.getBoundingClientRect();
     const x = (event.clientX - rect.left) / Math.max(rect.width, 1);
     const y = 1 - (event.clientY - rect.top) / Math.max(rect.height, 1);
     return { x, y, inside: x >= 0 && x <= 1 && y >= 0 && y <= 1 };
   };
-
-  const onPointerMove = event => {
-    const { x, y, inside } = locate(event);
-    const was = pointer.inside;
-    pointer.inside = inside;
-    if (inside) {
-      pointer.x = x;
-      pointer.y = y;
-    }
-    if (inside || was) wake();
+  const leave = () => {
+    if (inside) send('pointer', { inside: false });
+    inside = false;
   };
+  const show = () => send('visible', onScreen && !document.hidden);
+  new ResizeObserver(() => send('size', size())).observe(host);
+  new IntersectionObserver(entries => {
+    onScreen = entries.at(-1).isIntersecting;
+    show();
+  }).observe(host);
+  addEventListener('pointermove', event => {
+    const at = locate(event);
+    if (!at.inside) return leave();
+    inside = true;
+    send('pointer', at);
+  }, { passive: true });
+  addEventListener('pointerdown', event => {
+    const at = locate(event);
+    if (at.inside) send('click', at);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', leave);
+  document.addEventListener('visibilitychange', show);
+  return { set: next => send('options', next) };
+}
 
-  const onPointerDown = event => {
-    const s = settingsRef.current;
-    const { x, y, inside } = locate(event);
-    if (!inside || reduce || !s.clickEffect) return;
-    const o = clickIndex * 4;
-    clicks[o] = x;
-    clicks[o + 1] = y;
-    clicks[o + 2] = clock;
-    clicks[o + 3] = 1;
-    clickIndex = (clickIndex + 1) % MAX_CLICKS;
-    wake();
-  };
-
-  const onPointerLeave = () => {
-    pointer.inside = false;
-    wake();
-  };
-
-  const onVisibility = () => wake();
-
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(container);
-  const intersection = new IntersectionObserver(entries => {
-    visible = entries.some(entry => entry.isIntersecting);
-    if (visible) wake();
-  });
-  intersection.observe(container);
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerdown', onPointerDown, { passive: true });
-  document.documentElement.addEventListener('pointerleave', onPointerLeave);
-  document.addEventListener('visibilitychange', onVisibility);
-  resize();
-  wakeRef.current = wake;
-
-  const stop = () => {
-    cancelAnimationFrame(raf);
-    wakeRef.current = null;
-    resizeObserver.disconnect();
-    intersection.disconnect();
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerdown', onPointerDown);
-    document.documentElement.removeEventListener('pointerleave', onPointerLeave);
-    document.removeEventListener('visibilitychange', onVisibility);
-    for (const target of targets) {
-      gl.deleteTexture(target.rings);
-      gl.deleteTexture(target.extra);
-      gl.deleteFramebuffer(target.framebuffer);
-    }
-    gl.deleteVertexArray(vao);
-    gl.deleteProgram(cellShader.program);
-    gl.deleteProgram(mainShader.program);
-    if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
-  };
-  return {
-    stop,
-    set(next) {
-      settingsRef.current = read(next);
-      wake();
-    }
+// In the worker
+if (typeof document === 'undefined') {
+  let run = null;
+  self.onmessage = async ({ data: [type, data] }) => {
+    if (type !== 'start') return run?.(type, data);
+    run = await engine(data.canvas, data.options, data.state).catch(() => null);
+    postMessage(!!run);
   };
 }

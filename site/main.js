@@ -356,6 +356,7 @@ const root = document.documentElement;
 function setTheme(name) {
   root.dataset.theme = name;
   try { localStorage.theme = name; } catch {}
+  $('#theme').textContent = name;
   $('#theme').setAttribute('aria-label', t(`Theme: ${name}. Switch to the next one`, `Tema: ${name}. Cambiar al siguiente`));
   background?.set(bgOptions());
   $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
