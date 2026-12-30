@@ -27,7 +27,7 @@ Para añadir un proyecto open source, agrégalo primero en `main` y súbelo. Des
 
 ## Qué incluye
 
-- **Dos idiomas.** Cada uno tiene su propia dirección. Al cambiar, la pantalla se borra y se vuelve a escribir.
+- **Dos idiomas.** Cada uno tiene su propia dirección. La portada en inglés lleva a `/es/` si el navegador está en español, salvo que el visitante haya elegido inglés. Al cambiar, la pantalla se borra y se vuelve a escribir.
 - **Terminal de verdad.** Autocompleta con `Tab` y guarda el historial. Aparece en computadoras; en teléfonos y tabletas se navega con el menú.
 - **Cinco temas:** ggermo, tokyo-night, catppuccin, gruvbox y nord.
 - **Contacto por WhatsApp** con el mensaje ya escrito.
