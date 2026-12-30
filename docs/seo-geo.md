@@ -6,7 +6,7 @@ Revisado el 29 de diciembre de 2026.
 
 ## Estado
 
-Todo lo de la tabla está en el repositorio. Para que llegue a `https://ggermo.dev` hay que [publicarlo](#publicar). Hasta entonces, la versión en línea sigue oculta en Google con `noindex`.
+Todo lo de la tabla está publicado en `https://ggermo.dev`, que ya puede aparecer en Google. Los cambios futuros hay que [publicarlos a mano](#publicar).
 
 | Punto de la guía | Qué se hizo | Dónde |
 | --- | --- | --- |
@@ -79,22 +79,20 @@ curl -s https://ggermo.dev/llms.txt | head -3                  # Debe empezar po
 
 ## Mediciones
 
-Lighthouse en móvil simulado, página en español:
+Lighthouse en móvil simulado, siempre en `https://ggermo.dev`. La columna «Antes» es una sola prueba en español; las otras, dos pruebas por idioma.
 
-| | Antes (en línea) | Ahora (en local, tres pruebas) |
-| --- | --- | --- |
-| SEO | 69 | 100 |
-| Accesibilidad | 100 | 100 |
-| Buenas prácticas | 100 | 100 |
-| Rendimiento | 55 | 77 a 89 |
-| Aparece el contenido principal (LCP) | 4,1 s | 1,8 s |
-| Bloqueo de la página (TBT) | 3480 ms | 430 a 1030 ms |
-| Saltos de contenido (CLS) | 0 | 0,001 o menos |
+| | Antes | Español | Inglés |
+| --- | --- | --- | --- |
+| SEO | 69 | 100 | 100 |
+| Accesibilidad | 100 | 100 | 100 |
+| Buenas prácticas | 100 | 100 | 100 |
+| Rendimiento | 55 | 96 y 97 | 74 y 84 |
+| Aparece el contenido principal (LCP) | 4,1 s | 2,1 y 2,5 s | 2,6 s |
+| Bloqueo de la página (TBT) | 3480 ms | 0 y 100 ms | 480 y 980 ms |
+| Saltos de contenido (CLS) | 0 | 0,001 | 0,001 o menos |
 
-La página en inglés dio entre 73 y 76 en rendimiento, con un bloqueo de 1140 a 1640 ms.
-
-- La comparación es orientativa: una medición es en línea y la otra en local. Hay que repetirla después de publicar.
-- El LCP cumple el objetivo de 2,5 s. El bloqueo sigue alto y varía mucho entre pruebas. Lo que queda aparece sin origen identificado; la sospecha es el fondo animado.
+- El objetivo de LCP es 2,5 s: el español lo cumple y el inglés lo roza.
+- El bloqueo varía mucho entre pruebas. En inglés viene de `main.js`, y no se ha encontrado la causa.
 - No se ha medido en un teléfono real, ni en Safari o Firefox.
 
 ## Pendiente
