@@ -6,19 +6,19 @@
 <meta name="author" content="Guillermo Hernández">
 <title>Guillermo Hernández | Full-Stack Engineer in Doral, Florida</title>
 <meta name="description" content="Portfolio of Guillermo Hernández, full-stack engineer in Doral, Florida. 8+ years building web apps, backend systems and technical SEO. See his projects.">
-<link rel="canonical" href="https://guillermo259.github.io/">
-<link rel="alternate" hreflang="en" href="https://guillermo259.github.io/">
-<link rel="alternate" hreflang="es" href="https://guillermo259.github.io/es/">
-<link rel="alternate" hreflang="x-default" href="https://guillermo259.github.io/">
+<link rel="canonical" href="https://ggermo.dev/">
+<link rel="alternate" hreflang="en" href="https://ggermo.dev/">
+<link rel="alternate" hreflang="es" href="https://ggermo.dev/es/">
+<link rel="alternate" hreflang="x-default" href="https://ggermo.dev/">
 <meta name="theme-color" content="#151012">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Guillermo Hernández">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="es_US">
-<meta property="og:url" content="https://guillermo259.github.io/">
+<meta property="og:url" content="https://ggermo.dev/">
 <meta property="og:title" content="Guillermo Hernández, full-stack engineer">
 <meta property="og:description" content="Projects, experience and tech stack. Custom software, SEO and automation that help businesses grow.">
-<meta property="og:image" content="https://guillermo259.github.io/site/og.png">
+<meta property="og:image" content="https://ggermo.dev/site/og.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -34,7 +34,7 @@
 <script>(r=>{try{r.dataset.theme=localStorage.theme||"ggermo";if(sessionStorage.retype){r.classList.add("retype","wait");setTimeout(()=>r.classList.remove("wait"),2000)}}catch{}})(document.documentElement)</script>
 <script src="/site/main.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://guillermo259.github.io/","inLanguage":"en","name":"Guillermo Hernández, full-stack engineer","mainEntity":{"@type":"Person","@id":"https://guillermo259.github.io/#person","name":"Guillermo Hernández","url":"https://guillermo259.github.io/","email":"mailto:guillermoH259@gmail.com","jobTitle":"Full-Stack Engineer","description":"Full-stack engineer with 8+ years of experience in web apps, backend systems and technical SEO.","address":{"@type":"PostalAddress","addressLocality":"Doral","addressRegion":"FL","addressCountry":"US"},"knowsAbout":["Software architecture","Backend development","React","Next.js","TypeScript","Technical SEO","Business automation"],"sameAs":["https://github.com/guillermo259","https://twitter.com/guillermoH259","https://linkedin.com/in/guillermo-hernandez"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://ggermo.dev/","inLanguage":"en","name":"Guillermo Hernández, full-stack engineer","mainEntity":{"@type":"Person","@id":"https://ggermo.dev/#person","name":"Guillermo Hernández","url":"https://ggermo.dev/","email":"mailto:guillermoH259@gmail.com","jobTitle":"Full-Stack Engineer","description":"Full-stack engineer with 8+ years of experience in web apps, backend systems and technical SEO.","address":{"@type":"PostalAddress","addressLocality":"Doral","addressRegion":"FL","addressCountry":"US"},"knowsAbout":["Software architecture","Backend development","React","Next.js","TypeScript","Technical SEO","Business automation"],"sameAs":["https://github.com/guillermo259","https://twitter.com/guillermoH259","https://linkedin.com/in/guillermo-hernandez"]}}
 </script>
 </head>
 <body>
@@ -46,10 +46,10 @@
     <a href="#home"><b>1</b> <span>home</span></a>
     <a href="#stack"><b>2</b> <span>stack</span></a>
     <a href="#projects"><b>3</b> <span>projects</span></a>
-    <a href="#articles"><b>4</b> <span>articles</span></a>
-    <a href="#reviews"><b>5</b> <span>reviews</span></a>
-    <a href="#skills"><b>6</b> <span>skills</span></a>
-    <a href="#contact"><b>7</b> <span>contact</span></a>
+    <!-- <a href="#articles"><b>4</b> <span>articles</span></a> -->
+    <a href="#reviews"><b>4</b> <span>reviews</span></a>
+    <a href="#skills"><b>5</b> <span>skills</span></a>
+    <a href="#contact"><b>6</b> <span>contact</span></a>
   </nav>
   <p id="clock" class="clock" hidden></p>
   <button type="button" id="theme" hidden>Theme</button>
@@ -132,43 +132,105 @@
 </section>
 
 <section id="projects" class="ws" data-dir="projects">
-  <div class="head"><h2>Projects</h2><p>Web apps, systems and AI tools I have built.</p></div>
+  <div class="head"><h2>Projects</h2><p>Products and client work from <a href="https://jg-digital-studio.pages.dev/">JG Digital Studio</a>, the agency I co-founded, and my open source projects.</p></div>
+  <div class="group" id="products" data-tab="Products">
+  <h3 class="group-title">Products</h3>
   <div class="files">
-    <details data-file="newspaper-app.md">
-      <summary><h3>Newspaper App</h3><span class="kind">Web app</span><span class="sum">A financial news platform with a live newsroom desk and instant search.</span></summary>
+    <details data-file="servio.md">
+      <summary><h3>Servio</h3><span class="kind">JG Digital, restaurants</span><span class="sum">One platform for restaurants: orders, tables, QR menu, kitchen and payments.</span></summary>
       <div class="doc">
-        <dl class="nums"><div><dt>Latency</dt><dd>&lt; 18 ms</dd></div><div><dt>Throughput</dt><dd>52,000 req/s</dd></div><div><dt>Uptime</dt><dd>99.99%</dd></div></dl>
-        <ul><li>Stays fast during major financial announcements, thanks to a Redis cache.</li><li>Searches more than 2 million archived articles with Elasticsearch.</li><li>Supports over 100,000 readers at once over WebSockets.</li></ul>
-        <p class="tags">React, NestJS, MySQL</p>
+        <dl class="nums"><div><dt>Price</dt><dd>$9.99 to $59.99/month</dd></div><div><dt>Free trial</dt><dd>30 days</dd></div></dl>
+        <ul><li>Each order is taken, cooked, paid and reported in the same system.</li><li>Works in the browser, with nothing to install.</li><li>Plans are priced per location, not per user, and Servio takes no cut of each sale.</li></ul>
+        <p class="links"><a href="https://jg-digital-studio.pages.dev/proyectos/servio/" hreflang="es">See Servio at JG Digital Studio (in Spanish)</a></p>
       </div>
     </details>
-    <details data-file="keyboard-site.md">
-      <summary><h3>Keyboard Site</h3><span class="kind">Online store</span><span class="sum">A mechanical keyboard store where you design the keycaps in 3D and hear the switches.</span></summary>
+    <details data-file="vineahub.md">
+      <summary><h3>VineaHub</h3><span class="kind">JG Digital, churches</span><span class="sum">One platform for churches: members, volunteers, groups, events and child check-in.</span></summary>
       <div class="doc">
-        <dl class="nums"><div><dt>Lighthouse</dt><dd>100 / 100</dd></div><div><dt>Bundle size</dt><dd>14 KB</dd></div><div><dt>Conversion</dt><dd>+34%</dd></div></dl>
-        <ul><li>Astro islands cut the code sent to the browser by 82%.</li><li>Three.js changes the materials in real time as you customize.</li><li>Checkout runs on headless Shopify.</li></ul>
-        <p class="tags">Astro, Tailwind, GSAP</p>
+        <dl class="nums"><div><dt>Trial</dt><dd>Free demo</dd></div><div><dt>Campuses</dt><dd>One or several</dd></div></dl>
+        <ul><li>Child check-in uses a QR code, a security code and rooms assigned by age.</li><li>Public event pages let people sign up without an account.</li><li>Permissions are set module by module, so each leader sees only what they need.</li></ul>
+        <p class="links"><a href="https://jg-digital-studio.pages.dev/proyectos/vineahub/" hreflang="es">See VineaHub at JG Digital Studio (in Spanish)</a></p>
       </div>
     </details>
-    <details data-file="cloud-mesh.md">
-      <summary><h3>Cloud Mesh Observability</h3><span class="kind">Monitoring system</span><span class="sum">A live map of your services: container health, memory and calls between them.</span></summary>
+    <details data-file="opentheo.md">
+      <summary><h3>OpenTheo</h3><span class="kind">JG Digital, AI</span><span class="sum">An AI Bible study assistant that searches real sources before it answers.</span></summary>
       <div class="doc">
-        <dl class="nums"><div><dt>CPU overhead</dt><dd>0.18%</dd></div><div><dt>Nodes tracked</dt><dd>10,000+</dd></div><div><dt>Data ingest</dt><dd>2.4 TB/day</dd></div></dl>
-        <ul><li>eBPF agents in Rust and Go collect data with almost no load.</li><li>TimescaleDB stores billions of metric points.</li><li>WebGL draws graphs of more than 5,000 nodes.</li></ul>
-        <p class="tags">Go, Docker, React, gRPC</p>
-      </div>
-    </details>
-    <details data-file="edge-reviewer.md">
-      <summary><h3>AI Edge Reviewer</h3><span class="kind">AI tool</span><span class="sum">A bot that checks pull requests for security holes and deadlocks before merge.</span></summary>
-      <div class="doc">
-        <dl class="nums"><div><dt>Audit time per PR</dt><dd>1.2 s</dd></div><div><dt>False positives</dt><dd>&lt; 2%</dd></div><div><dt>Bugs caught</dt><dd>1,420+</dd></div></dl>
-        <ul><li>Cloudflare Workers and Cloud Run process each pull request.</li><li>Gemini reads the change together with its syntax tree.</li><li>Problems appear as comments on the exact line.</li></ul>
-        <p class="tags">TypeScript, Gemini API, Wasm</p>
+        <dl class="nums"><div><dt>Price</dt><dd>Free</dd></div><div><dt>Languages</dt><dd>Spanish and English</dd></div></dl>
+        <ul><li>Scripture comes first, then related passages, then commentaries.</li><li>Checks that every Bible quote is real.</li><li>Shows its sources so you can open and verify them.</li></ul>
+        <p class="links"><a href="https://jg-digital-studio.pages.dev/proyectos/opentheo/" hreflang="es">See OpenTheo at JG Digital Studio (in Spanish)</a></p>
       </div>
     </details>
   </div>
+  </div>
+  <div class="group" id="cases" data-tab="Cases">
+  <h3 class="group-title">Success stories</h3>
+  <div class="files">
+    <details data-file="edwin-castro.md">
+      <summary><h3>Edwin Castro</h3><span class="kind">Personal brand, Miami</span><span class="sum">New website, SEO and a live launch for a pastor, author and life coach.</span></summary>
+      <div class="doc">
+        <dl class="nums"><div><dt>Total users</dt><dd>+2,014%</dd></div><div><dt>Users from organic search</dt><dd>+668%</dd></div></dl>
+        <ul><li>Users went from 1,259 to 26,622, and organic search users from 783 to 6,013.</li><li>Rebuilt the site with a clear structure and content written for search.</li><li>Google Analytics 4: January to July 2025 against June to December 2024.</li></ul>
+        <p class="links"><a href="https://jg-digital-studio.pages.dev/historias-de-exito/edwin-castro/" hreflang="es">Read the full case (in Spanish)</a> <a href="https://edwincastro.com">Visit the site</a></p>
+      </div>
+    </details>
+    <details data-file="presencia-viva.md">
+      <summary><h3>Presencia Viva</h3><span class="kind">Church, Miami</span><span class="sum">Redesign and SEO that more than doubled the users arriving from Google.</span></summary>
+      <div class="doc">
+        <dl class="nums"><div><dt>Users from Google</dt><dd>+115%</dd></div><div><dt>New users from Google</dt><dd>+109%</dd></div></dl>
+        <ul><li>Users from Google went from 1,289 to 2,775.</li><li>New mobile-friendly design built around sermons, events and forms.</li><li>Google Analytics 4: January to July 2025 against June to December 2024.</li></ul>
+        <p class="links"><a href="https://jg-digital-studio.pages.dev/historias-de-exito/presencia-viva/" hreflang="es">Read the full case (in Spanish)</a></p>
+      </div>
+    </details>
+    <details data-file="clinica-dermatologica.md">
+      <summary><h3>Dermatology clinic in Cali</h3><span class="kind">Health, Colombia</span><span class="sum">SEO for a clinic whose website only brought patients while it paid for ads.</span></summary>
+      <div class="doc">
+        <dl class="nums"><div><dt>New users from organic search</dt><dd>+104%</dd></div></dl>
+        <ul><li>New organic users went from 6,153 to 12,593 in one year.</li><li>Clearer site structure, warmer copy and forms that are easier to find.</li><li>Google Analytics 4: August 2024 to July 2025 against the year before.</li></ul>
+        <p class="links"><a href="https://jg-digital-studio.pages.dev/historias-de-exito/clinica-dermatologica-en-cali/" hreflang="es">Read the full case (in Spanish)</a></p>
+      </div>
+    </details>
+  </div>
+  </div>
+  <div class="group" id="open-source" data-tab="Open source">
+  <h3 class="group-title">Open source projects</h3>
+  <div class="files">
+    <details data-file="genesis.md">
+      <summary><h3>Génesis</h3><span class="kind">Browser game</span><span class="sum">An incremental game about terraforming Mars, made to play with one hand.</span></summary>
+      <div class="doc">
+        <ul><li>Take the planet from red to blue across five eras.</li><li>A short daily challenge, the same for everyone, to compete and share.</li><li>Installs on your phone and works offline.</li></ul>
+        <p class="tags">TypeScript, React, Vite</p>
+        <p class="links"><a href="https://guillermo259.github.io/genesis/">Play in the browser</a> <a href="https://github.com/guillermo259/genesis">Code on GitHub</a></p>
+      </div>
+    </details>
+    <details data-file="aurea-pax.md">
+      <summary><h3>Aurea Pax</h3><span class="kind">Browser game</span><span class="sum">A Roman city builder about roads, supply chains and a growing colony.</span></summary>
+      <div class="doc">
+        <ul><li>Carts travel the roads you draw: a workshop without a road gets no supplies.</li><li>Every seed creates a different map.</li><li>Runs entirely in the browser, with no server.</li></ul>
+        <p class="tags">TypeScript, React, Tailwind CSS</p>
+        <p class="links"><a href="https://guillermo259.github.io/Aurea-Pax/">Play in the browser</a> <a href="https://github.com/guillermo259/Aurea-Pax">Code on GitHub</a></p>
+      </div>
+    </details>
+    <details data-file="chromatoken.md">
+      <summary><h3>ChromaToken</h3><span class="kind">Design tool</span><span class="sum">Turns a color palette into a design system ready for production.</span></summary>
+      <div class="doc">
+        <ul><li>Generates colors with roles and checks their contrast against WCAG 2.2.</li><li>Sets typography and shape, then exports the tokens to code and Figma.</li><li>No accounts, and your data never leaves the browser.</li></ul>
+        <p class="tags">TypeScript, React, Tailwind CSS</p>
+        <p class="links"><a href="https://guillermo259.github.io/chromatoken/">Open the tool</a> <a href="https://github.com/guillermo259/chromatoken">Code on GitHub</a></p>
+      </div>
+    </details>
+    <details data-file="localskills.md">
+      <summary><h3>localSkills</h3><span class="kind">Skills for AI agents</span><span class="sum">Instructions that teach an AI agent to do a task step by step, without skipping anything.</span></summary>
+      <div class="doc">
+        <ul><li>Covers GitHub, SEO and design systems, among others.</li><li>Works with any agent that reads Markdown, such as Claude, ChatGPT or Cursor.</li></ul>
+        <p class="tags">Markdown</p>
+        <p class="links"><a href="https://github.com/guillermo259/localSkills">Code on GitHub</a></p>
+      </div>
+    </details>
+  </div>
+  </div>
 </section>
 
+<!-- Articles are off for now. To bring them back, uncomment this section and its link in the menu.
 <section id="articles" class="ws" data-dir="articles">
   <div class="head"><h2>Articles</h2><p>What I have learned about architecture, performance and DevOps.</p></div>
   <div class="files">
@@ -203,6 +265,7 @@
     </details>
   </div>
 </section>
+-->
 
 <section id="reviews" class="ws" data-dir="reviews">
   <div class="head"><h2>Recommendations</h2><p>From people I have worked with.</p></div>

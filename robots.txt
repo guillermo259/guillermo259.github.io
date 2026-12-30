@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://guillermo259.github.io/sitemap.xml
+Sitemap: https://ggermo.dev/sitemap.xml

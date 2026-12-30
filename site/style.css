@@ -99,6 +99,13 @@ td:nth-child(2){white-space:nowrap}
 .yr{display:inline-block;width:3ch}
 .meter{display:inline-block;vertical-align:-.1em;height:.85rem;width:calc(var(--n)*1rem);background:repeating-linear-gradient(90deg,var(--green) 0 .75rem,transparent .75rem 1rem)}
 
+/* Tabs above a group of files */
+.groups{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.groups button{min-height:2.75rem;padding:.4rem 1.1rem;background:var(--bg-2);border:0;color:var(--muted)}
+.groups [aria-selected=true]{background:var(--brand);color:var(--on-brand)}
+.group-title:not(.sr){margin:1.5rem .25rem .75rem;color:var(--amber)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 2rem}
+
 /* Files: accordion on small screens, list and preview on wide ones */
 .tui{display:none}
 .files{border:2px solid var(--line);padding:.25rem 1.25rem}
@@ -186,6 +193,7 @@ kbd{font:inherit;color:var(--ink)}kbd+kbd,.keys kbd:last-of-type{margin-left:1ch
 @media (hover:hover){
   .win:hover{border-color:var(--accent)}
   .win:hover>.title{color:var(--accent)}
+  .groups button:not([aria-selected=true]):hover{background:var(--line);color:var(--ink)}
   .bar a:hover,.bar button:hover{background:var(--line);color:var(--ink)}
   .bar nav a[aria-current]:hover{background:var(--brand);color:var(--on-brand)}
   a:hover,.link:hover,.vctl button:hover{text-decoration-thickness:3px}
@@ -196,6 +204,7 @@ kbd{font:inherit;color:var(--ink)}kbd+kbd,.keys kbd:last-of-type{margin-left:1ch
   .ws{min-height:calc(100svh - var(--bar) - var(--shell));display:flex;flex-direction:column}
   #reviews,#skills{min-height:0}
   .tiles,.stack{flex:1}
+  .group{flex:1;display:flex;flex-direction:column}
   .home{grid-template-columns:repeat(2,minmax(0,1fr))}
   .home .hero{grid-column:1/-1;min-height:calc(100svh - var(--bar) - var(--shell) - 6rem);padding:3rem clamp(1.25rem,4vw,4rem)}
   .intro{grid-template-columns:1fr 1fr}
@@ -225,6 +234,7 @@ kbd{font:inherit;color:var(--ink)}kbd+kbd,.keys kbd:last-of-type{margin-left:1ch
   .shell{display:none}
 }
 @media (max-width:40rem){
+  .groups button{padding-inline:.75rem;font-size:.9375rem}
   .bar{gap:0;padding-inline:.25rem;font-size:.875rem}
   .bar nav{flex:1;justify-content:space-between}
   .bar nav a{padding-inline:.25rem;min-width:1.5rem;justify-content:center}

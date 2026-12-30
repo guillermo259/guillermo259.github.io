@@ -230,6 +230,8 @@ function findFile(arg) {
 }
 function openFile(f) {
   f.open = true;
+  const group = f.closest('.group');
+  if (group) showGroup(group);
   if (wide.matches) { f._pick(); go(f.closest('[data-dir]')); } else go(f);
 }
 
@@ -241,7 +243,7 @@ $$('.files').forEach((box) => {
   const tui = document.createElement('div');
   tui.className = 'tiles tui';
   tui.innerHTML = '<div class="win list"><p class="title"></p><div role="tablist" aria-orientation="vertical"></div><p class="count"></p></div>';
-  const heading = $('h2', section).textContent;
+  const heading = (box.closest('.group') ? $('.group-title', box.parentElement) : $('h2', section)).textContent;
   $('.title', tui).textContent = heading;
   const list = $('[role=tablist]', tui);
   list.setAttribute('aria-label', heading);
@@ -253,7 +255,7 @@ $$('.files').forEach((box) => {
       panes[i].hidden = i !== at;
     });
     $('.count', tui).textContent = `${at + 1} ${t('of', 'de')} ${items.length}`;
-    lists.get(section).at = at;
+    lists.get(box).at = at;
     if (focus) tabs[at].focus({ preventScroll: true });
   };
   const tabs = [], panes = [];
@@ -280,9 +282,9 @@ $$('.files').forEach((box) => {
     list.append(tab);
     tui.append(pane);
   });
-  lists.set(section, { pick, at: 0 });
+  lists.set(box, { pick, at: 0 });
   list.addEventListener('keydown', (e) => {
-    const { at } = lists.get(section);
+    const { at } = lists.get(box);
     const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length }[e.key];
     if (to === undefined) return;
     e.preventDefault();
@@ -290,6 +292,44 @@ $$('.files').forEach((box) => {
   });
   pick(0);
   box.after(tui);
+});
+
+/* ---------- Tabs that split a section into groups ---------- */
+const groups = $$('.group');
+function showGroup(group, focus) {
+  $$('.group', group.parentElement).forEach((g) => {
+    const on = g === group, tab = document.getElementById(`tab-${g.id}`);
+    g.hidden = !on;
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    if (on && focus) tab.focus({ preventScroll: true });
+  });
+}
+new Set(groups.map((g) => g.parentElement)).forEach((section) => {
+  const mine = $$('.group', section);
+  const bar = document.createElement('div');
+  bar.className = 'groups';
+  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('aria-label', $('h2', section).textContent);
+  mine.forEach((g) => {
+    const tab = Object.assign(document.createElement('button'), { type: 'button', id: `tab-${g.id}`, textContent: g.dataset.tab });
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', g.id);
+    tab.onclick = () => showGroup(g);
+    g.setAttribute('role', 'tabpanel');
+    g.setAttribute('aria-labelledby', tab.id);
+    $('.group-title', g).classList.add('sr');
+    bar.append(tab);
+  });
+  bar.addEventListener('keydown', (e) => {
+    const at = mine.findIndex((g) => !g.hidden);
+    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: mine.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    showGroup(mine[(to + mine.length) % mine.length], true);
+  });
+  mine[0].before(bar);
+  showGroup(mine[0]);
 });
 
 /* ---------- Hero background: loads after the page, tinted with the theme ---------- */
@@ -400,7 +440,7 @@ const COMMANDS = {
   help: [t('list the commands', 'muestra los comandos'), () => {
     const width = 10;
     for (const [name, [about]] of Object.entries(COMMANDS)) if (about) print(name.padEnd(width) + about);
-    print(t('\nKeys: 1-7 sections, j and k move in a list, t theme, / prompt, Ctrl+K menu.', '\nTeclas: 1-7 secciones, j y k se mueven en una lista, t tema, / terminal, Ctrl+K menú.'));
+    print(t(`\nKeys: 1-${sections.length} sections, j and k move in a list, t theme, / prompt, Ctrl+K menu.`, `\nTeclas: 1-${sections.length} secciones, j y k se mueven en una lista, t tema, / terminal, Ctrl+K menú.`));
   }],
   ls: [t('list what is here', 'muestra lo que hay aquí'), (arg = '') => {
     if (arg.startsWith('-')) arg = '';
@@ -415,11 +455,13 @@ const COMMANDS = {
     print(items.join('\n'));
   }],
   cd: [t('go to a section, as in cd projects', 'va a una sección, como cd proyectos'), (arg = '') => {
-    const dir = findDir(arg);
+    const group = groups.find((g) => [g.id, clean(g.dataset.tab)].includes(clean(arg).split('/').at(-1).replace(/ /g, '-')));
+    if (group) showGroup(group);
+    const dir = group ? group.closest('[data-dir]') : findDir(arg);
     if (dir) return go(dir, `#${dir.id}`);
     fail(findFile(arg) ? `cd: ${arg}: ${t('not a directory. Try', 'no es un directorio. Prueba')} cat ${arg}` : `cd: ${arg}: ${NODIR}. ${TRY} ls ~`);
   }],
-  cat: [t('open a file, as in cat keyboard-site.md', 'abre un archivo, como cat keyboard-site.md'), (arg) => {
+  cat: [t('open a file, as in cat servio.md', 'abre un archivo, como cat servio.md'), (arg) => {
     if (!arg) return fail(t('cat: name a file. Try ls projects', 'cat: indica un archivo. Prueba ls proyectos'));
     const f = findFile(arg);
     if (f) return openFile(f);
@@ -466,7 +508,7 @@ function run(raw) {
   const key = name.toLowerCase();
   if (Object.hasOwn(COMMANDS, key)) return COMMANDS[key][1](...args);
   if (/^(\.\/)?hire(_me)?(\.sh)?$/.test(key)) return COMMANDS.hire[1]();
-  // Bare names work too: "projects" or "keyboard-site.md"
+  // Bare names work too: "projects" or "servio.md"
   const dir = findDir(key), file = findFile(key);
   if (dir) return COMMANDS.cd[1](key);
   if (file) return openFile(file);
@@ -527,7 +569,7 @@ document.addEventListener('keydown', (e) => {
   }
   if (!keysOn || launcher.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select')) return;
   const ws = sections[Number(e.key) - 1];
-  const list = wide.matches && lists.get(here);
+  const list = wide.matches && [...lists].find(([box]) => here.contains(box) && !box.closest('[hidden]'))?.[1];
   if (e.key === '/') cli.focus();
   else if (ws && e.key !== ' ') go(ws, `#${ws.id}`);
   else if (e.key === 't') nextTheme();
@@ -600,6 +642,7 @@ lang.addEventListener('click', async (e) => {
     id: here.id,
     top: here.getBoundingClientRect().top,
     open: files.map((f) => f.open),
+    group: groups.findIndex((g) => !g.hidden),
     picks: [...lists.values()].map((l) => l.at),
     topic: $$('[name=text]', form).indexOf(topic()),
     name: nameField.value,
@@ -617,6 +660,7 @@ let saved = null;
 try { saved = JSON.parse(sessionStorage.retype || 'null'); sessionStorage.removeItem('retype'); } catch {}
 if (saved) {
   files.forEach((f, i) => { f.open = saved.open[i]; });
+  if (groups[saved.group]) showGroup(groups[saved.group]);
   [...lists.values()].forEach((l, i) => l.pick(saved.picks[i]));
   if (saved.topic >= 0) $$('[name=text]', form)[saved.topic].checked = true;
   nameField.value = saved.name;

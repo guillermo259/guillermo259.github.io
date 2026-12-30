@@ -6,13 +6,13 @@
 
 **Desarrollador full-stack en Doral, Florida**
 
-[Ver en español](https://guillermo259.github.io/es/) · [View in English](https://guillermo259.github.io/) · [WhatsApp](https://wa.me/17866227875) · [LinkedIn](https://linkedin.com/in/guillermo-hernandez)
+[Ver en español](https://ggermo.dev/es/) · [View in English](https://ggermo.dev/) · [WhatsApp](https://wa.me/17866227875) · [LinkedIn](https://linkedin.com/in/guillermo-hernandez)
 
 <img src="site/og-es.png" width="800" alt="Portada del portafolio: un escritorio de terminal con el texto Ayudo a crecer a los negocios con software a medida, SEO y automatización">
 
 </div>
 
-Portafolio con proyectos, experiencia, artículos y recomendaciones. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
+Portafolio con proyectos, casos de éxito, experiencia y recomendaciones. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
 
 ## Qué incluye
 
@@ -29,14 +29,15 @@ Portafolio con proyectos, experiencia, artículos y recomendaciones. Parece un e
 | `help` | Muestra todos los comandos |
 | `ls` | Lista lo que hay en la sección |
 | `cd proyectos` | Va a una sección |
-| `cat keyboard-site.md` | Abre un proyecto o artículo |
+| `cd casos` | Abre una pestaña de proyectos |
+| `cat servio.md` | Abre un proyecto o caso |
 | `theme nord` | Cambia los colores |
 | `lang` | Cambia el idioma |
 | `hire` | Va al formulario de WhatsApp |
 
 | Tecla | Qué hace |
 | --- | --- |
-| `1` a `7` | Cambia de sección |
+| `1` a `6` | Cambia de sección |
 | `j` y `k` | Baja y sube en una lista |
 | `t` | Cambia de tema |
 | `/` | Va a la terminal |
@@ -67,6 +68,10 @@ sitemap.xml        Las dos páginas, para los buscadores
 ```
 
 > Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro.
+>
+> La sección de artículos está desactivada. Para recuperarla, quita los comentarios que rodean la sección y su enlace del menú.
+>
+> Los productos y casos de JG Digital Studio enlazan a `https://jg-digital-studio.pages.dev`. Cuando la agencia estrene su dominio definitivo, reemplaza esa dirección en los dos archivos.
 
 ## Créditos
 
