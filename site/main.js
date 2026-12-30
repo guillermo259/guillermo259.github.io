@@ -359,6 +359,7 @@ function setTheme(name) {
   $('#theme').textContent = name;
   $('#theme').setAttribute('aria-label', t(`Theme: ${name}. Switch to the next one`, `Tema: ${name}. Cambiar al siguiente`));
   background?.set(bgOptions());
+  $('.all a').hash = name; // The lab opens with the same theme
   $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 const nextTheme = () => setTheme(THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]);

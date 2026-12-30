@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://lab.ggermo.dev/">
 <link rel="alternate" hreflang="es" href="https://lab.ggermo.dev/es/">
 <link rel="alternate" hreflang="x-default" href="https://lab.ggermo.dev/">
-<meta name="theme-color" content="#f8dfe8">
+<meta name="theme-color" content="#151012">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_US">
 <meta property="og:url" content="https://lab.ggermo.dev/es/">
@@ -22,6 +22,8 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preload" href="/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script>(r=>{const h=location.hash.slice(1);let s;try{s=localStorage.theme}catch{}r.dataset.theme=/^(ggermo|tokyo-night|catppuccin|gruvbox|nord)$/.test(h)?h:s||"ggermo"})(document.documentElement)</script>
+<script src="/theme.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","@id":"https://lab.ggermo.dev/es/#page","url":"https://lab.ggermo.dev/es/","name":"Juegos y herramientas open source | Guillermo Hernández","description":"Ocho proyectos open source de Guillermo Hernández: juegos, apps de escritorio y herramientas de diseño, imágenes y agentes de IA. Pruébalos o lee el código.","inLanguage":"es","author":{"@type":"Person","@id":"https://ggermo.dev/#person","name":"Guillermo Hernández","url":"https://ggermo.dev/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","name":"Génesis","description":"Terraforma Marte con una mano, del rojo al azul.","url":"https://lab.ggermo.dev/genesis/","codeRepository":"https://github.com/guillermo259/genesis","programmingLanguage":"TypeScript","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","name":"Aurea Pax","description":"Traza calzadas, abastece talleres y haz crecer una colonia romana.","url":"https://lab.ggermo.dev/Aurea-Pax/","codeRepository":"https://github.com/guillermo259/Aurea-Pax","programmingLanguage":"TypeScript","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","name":"StickerStats","description":"Calcula cuánto cuesta de verdad completar un álbum de figuritas.","url":"https://lab.ggermo.dev/ss/","codeRepository":"https://github.com/guillermo259/ss","programmingLanguage":"TypeScript","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":4,"item":{"@type":"SoftwareSourceCode","name":"DeskWarp","description":"Convierte cualquier web en una app de escritorio. Windows y Linux.","url":"https://github.com/guillermo259/DeskWarp/releases/latest","codeRepository":"https://github.com/guillermo259/DeskWarp","programmingLanguage":"Rust","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":5,"item":{"@type":"SoftwareSourceCode","name":"JammmOptimizer","description":"Comprime carpetas completas de imágenes desde la terminal.","url":"https://github.com/guillermo259/jammmoptimizer/releases/latest","codeRepository":"https://github.com/guillermo259/jammmoptimizer","programmingLanguage":"Rust","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":6,"item":{"@type":"SoftwareSourceCode","name":"localSkills","description":"Enseña a un agente de IA a hacer una tarea paso a paso.","url":"https://github.com/guillermo259/localSkills","codeRepository":"https://github.com/guillermo259/localSkills","programmingLanguage":"Markdown","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":7,"item":{"@type":"SoftwareSourceCode","name":"Planeta Lo-Fi","description":"Una misma radio lo-fi, escuchada a la vez en todo un globo 3D.","url":"https://lab.ggermo.dev/planetalofi/","codeRepository":"https://github.com/guillermo259/planetalofi","programmingLanguage":"TypeScript","author":{"@id":"https://ggermo.dev/#person"}}},{"@type":"ListItem","position":8,"item":{"@type":"SoftwareSourceCode","name":"ChromaToken","description":"Convierte una paleta de color en un sistema de diseño listo para producción.","url":"https://lab.ggermo.dev/chromatoken/","codeRepository":"https://github.com/guillermo259/chromatoken","programmingLanguage":"TypeScript","author":{"@id":"https://ggermo.dev/#person"}}}]}}
 </script>
@@ -30,7 +32,8 @@
 <a class="skip" href="#main">Saltar al contenido</a>
 <header>
   <a class="brand" href="/es/" aria-label="Lab, inicio">./lab</a>
-  <a href="/" hreflang="en" lang="en">English</a>
+  <button type="button" id="theme" hidden>Tema</button>
+  <a id="lang" href="/" hreflang="en" lang="en">English</a>
 </header>
 <main id="main" tabindex="-1">
 <div class="intro">

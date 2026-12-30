@@ -9,10 +9,16 @@ Los juegos y herramientas se publican desde sus propios repositorios y aparecen 
 1. Añádelo en `index.html` y `es/index.html`, dentro de `open-source`.
 2. Copia una tarjeta en `lab/index.html` y `lab/es/index.html`. Cambia los textos, los enlaces y la ilustración.
 3. Añádelo también a los datos estructurados (`ld+json`) de esas dos páginas y actualiza el número de proyectos en la descripción.
-4. Dale sus colores en `lab/style.css`: `--c` es el fondo, `--t` el texto y `--a` la acción.
+4. Dale en `lab/style.css` el color de fondo de su ilustración: `--c`. El resto lo pone el tema.
 5. Ejecuta `node scripts/seo.mjs`. Avisa si las dos webs no listan los mismos proyectos.
 
 La cuadrícula tiene cuatro columnas. Una tarjeta con la clase `wide` ocupa dos.
+
+## Temas
+
+Son los cinco de `ggermo.dev`. Sus colores están copiados al principio de `lab/style.css`: si cambias uno en `site/style.css`, cámbialo también ahí.
+
+Al entrar desde el portafolio, el lab abre con el tema que tenías puesto.
 
 ## Verlo en tu equipo
 
