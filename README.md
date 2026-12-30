@@ -12,12 +12,12 @@
 
 </div>
 
-Portafolio con proyectos, experiencia, artículos y recomendaciones. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o escribiendo comandos.
+Portafolio con proyectos, experiencia, artículos y recomendaciones. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
 
 ## Qué incluye
 
 - **Dos idiomas.** Cada uno tiene su propia dirección. Al cambiar, la pantalla se borra y se vuelve a escribir.
-- **Terminal de verdad.** Autocompleta con `Tab` y guarda el historial. En el teléfono se abre con el botón `>_`.
+- **Terminal de verdad.** Autocompleta con `Tab` y guarda el historial. Aparece en computadoras; en teléfonos y tabletas se navega con el menú.
 - **Cinco temas:** ggermo, tokyo-night, catppuccin, gruvbox y nord.
 - **Contacto por WhatsApp** con el mensaje ya escrito.
 - **Actividad real de GitHub** del último año.
@@ -61,8 +61,13 @@ index.html         Página en inglés
 es/index.html      Página en español
 site/style.css     Estilos y temas
 site/main.js       Terminal, menú, idioma y formulario
+site/bg-terminal.js Fondo animado de la portada
 site/og*.png       Imágenes para compartir en redes
 sitemap.xml        Las dos páginas, para los buscadores
 ```
 
 > Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro.
+
+## Créditos
+
+El fondo de la portada es una adaptación de Faulty Terminal, de [React Bits](https://reactbits.dev) ([licencia](site/react-bits-LICENSE.md)).

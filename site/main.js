@@ -169,18 +169,14 @@ let past = [], cursor = 0;
 
 function setOpen(open) {
   panel.hidden = !open;
-  toggle.hidden = !open && !small.matches;
+  toggle.hidden = !open;
   if (open) out.scrollTop = out.scrollHeight;
 }
-// On phones the terminal stays behind a button
-function setTerm(on) {
-  shell.classList.toggle('on', on);
-  $('#term').setAttribute('aria-expanded', String(on));
-  setOpen(on && small.matches && out.childElementCount > 0);
-  if (on) cli.focus({ preventScroll: true });
-}
-$('#term').onclick = () => setTerm(true);
-small.addEventListener('change', () => setTerm(false));
+// Keep the menu above the on-screen keyboard
+const view = window.visualViewport;
+view?.addEventListener('resize', () => {
+  if (view.scale < 1.05) document.documentElement.style.setProperty('--visible', `${Math.round(view.height)}px`);
+});
 function print(text, cls) {
   const line = document.createElement('div');
   if (cls) line.className = cls;
@@ -213,8 +209,7 @@ addEventListener('keydown', (e) => { if (/^(Arrow|Page|Home|End|Tab| )/.test(e.k
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', () => { pinned = sections.find((s) => `#${s.id}` === a.hash) || null; locate(); }));
 
 function go(el, hash) {
-  setTerm(false);
-  if (touch.matches) cli.blur();
+  setOpen(false);
   if (hash) history.replaceState(null, '', hash);
   pinned = el.closest('[data-dir]');
   el.scrollIntoView({ block: 'start' });
@@ -297,6 +292,21 @@ $$('.files').forEach((box) => {
   box.after(tui);
 });
 
+/* ---------- Hero background: loads after the page, tinted with the theme ---------- */
+let background = null;
+const bgOptions = () => ({
+  glyphs: 'characters', scale: 1.6, gridMul: [2.8, 1], digitSize: 1.3, timeScale: 0.35, scanlineIntensity: 0.3,
+  flickerAmount: 0.5, curvature: 0.12, brightness: 0.8, glow: 0.4, vignette: 0.15,
+  tint: getComputedStyle(document.documentElement).getPropertyValue('--brand').trim(),
+  dpr: Math.min(devicePixelRatio, small.matches ? 1 : 1.5),
+});
+import('/site/bg-terminal.js').then(({ default: mount }) => {
+  const canvas = document.createElement('canvas');
+  $('#bg').append(canvas);
+  background = mount($('#bg'), bgOptions());
+  if (!background) canvas.remove();
+}).catch(() => {}); // Without WebGL the hero keeps its plain background
+
 /* ---------- Themes ---------- */
 const THEMES = ['ggermo', 'tokyo-night', 'catppuccin', 'gruvbox', 'nord'];
 const root = document.documentElement;
@@ -304,11 +314,12 @@ function setTheme(name) {
   root.dataset.theme = name;
   try { localStorage.theme = name; } catch {}
   $('#theme').setAttribute('aria-label', t(`Theme: ${name}. Switch to the next one`, `Tema: ${name}. Cambiar al siguiente`));
+  background?.set(bgOptions());
   $('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 const nextTheme = () => setTheme(THEMES[(THEMES.indexOf(root.dataset.theme) + 1) % THEMES.length]);
 setTheme(THEMES.includes(root.dataset.theme) ? root.dataset.theme : THEMES[0]);
-$('#theme').hidden = $('#menu').hidden = $('#clock').hidden = $('#term').hidden = false;
+$('#theme').hidden = $('#menu').hidden = $('#clock').hidden = false;
 $('#theme').onclick = nextTheme;
 
 /* ---------- Clock: the time where Guillermo works ---------- */
@@ -366,13 +377,13 @@ function launch(i) {
   found[i][2]();
 }
 function openLauncher() {
-  setTerm(false);
+  setOpen(false);
   q.value = '';
   launcher.showModal();
   search();
   hits.scrollTop = 0;
   // On touch screens, focusing the search would open the keyboard over the menu
-  (touch.matches ? launcher : q).focus({ preventScroll: true });
+  (touch.matches || small.matches ? launcher : q).focus({ preventScroll: true });
 }
 $('#menu').onclick = openLauncher;
 $('#shut').onclick = () => launcher.close();
@@ -440,7 +451,7 @@ const COMMANDS = {
   pwd: ['', () => print(here.dataset.dir ? `/home/ggermo/${here.dataset.dir}` : '/home/ggermo')],
   date: ['', () => print(new Date().toString())],
   echo: ['', (...a) => print(a.join(' '))],
-  exit: ['', () => { setTerm(false); cli.blur(); }],
+  exit: ['', () => { setOpen(false); cli.blur(); }],
   sudo: ['', () => fail(t('ggermo is not in the sudoers file. This incident will be reported.', 'ggermo no está en el archivo sudoers. Se informará de este incidente.'))],
 };
 
@@ -503,15 +514,11 @@ cli.addEventListener('keydown', (e) => {
 });
 shell.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape') return;
-  if (small.matches) { setTerm(false); $('#term').focus(); return; }
   if (document.activeElement !== cli) cli.focus();
   setOpen(false);
 });
-toggle.onclick = () => {
-  if (small.matches) { setTerm(false); $('#term').focus(); }
-  else { setOpen(false); cli.focus(); }
-};
-document.addEventListener('pointerdown', (e) => { if (!shell.contains(e.target)) setTerm(false); });
+toggle.onclick = () => { setOpen(false); cli.focus(); };
+document.addEventListener('pointerdown', (e) => { if (!shell.contains(e.target)) setOpen(false); });
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
@@ -521,7 +528,7 @@ document.addEventListener('keydown', (e) => {
   if (!keysOn || launcher.open || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select')) return;
   const ws = sections[Number(e.key) - 1];
   const list = wide.matches && lists.get(here);
-  if (e.key === '/') setTerm(true);
+  if (e.key === '/') cli.focus();
   else if (ws && e.key !== ' ') go(ws, `#${ws.id}`);
   else if (e.key === 't') nextTheme();
   else if (list && (e.key === 'j' || e.key === 'k')) list.pick(list.at + (e.key === 'j' ? 1 : -1));
