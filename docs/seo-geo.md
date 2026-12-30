@@ -48,7 +48,7 @@ Unos pocos datos están escritos en `scripts/seo.mjs`: nombre, cargo, ciudad, di
 
 ## Publicar
 
-El sitio se publica a mano; un push no lo actualiza. Desde la raíz del repositorio:
+El sitio se publica a mano; un push no lo actualiza. Desde la raíz del repositorio, en la rama `portafolio`:
 
 ```bash
 node scripts/seo.mjs
@@ -56,6 +56,8 @@ rm -rf dist && mkdir dist
 cp -r index.html 404.html favicon.png robots.txt sitemap.xml llms.txt _headers es site dist/
 npx wrangler pages deploy dist --project-name gg-portfolio --branch main
 ```
+
+`--branch main` es el nombre de la rama de producción en Cloudflare. No tiene que ver con la rama `main` de GitHub, así que no lo cambies.
 
 `dist/` y `.wrangler/` están en `.gitignore`.
 

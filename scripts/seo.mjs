@@ -2,6 +2,7 @@
 // los datos estructurados, llms.txt y las versiones de CSS y JS. Después lo comprueba todo.
 //   node scripts/seo.mjs          genera y comprueba
 //   node scripts/seo.mjs --check  solo comprueba, sin escribir
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -161,9 +162,17 @@ for (const { file, url, f, html } of parsed) {
   is(ld['@graph'].length === 5, 'datos estructurados incompletos');
 }
 expect(['products', 'cases', 'code', 'stack'].every((k) => parsed[0].f[k].length === parsed[1].f[k].length), 'las dos páginas no tienen los mismos elementos');
-for (const [i, file] of ['lab/index.html', 'lab/es/index.html'].entries()) {
-  const lab = all(read(file), /<h2>([\s\S]*?)<\/h2>/g).map(text).sort().join(', ');
-  expect(lab === parsed[i].f.code.map((p) => p.name).sort().join(', '), `${file}: no lista los mismos proyectos open source que ${PAGES[i].file}`);
+// El directorio (lab.ggermo.dev) está en la rama main y debe listar los mismos proyectos
+try {
+  execFileSync('git', ['fetch', '-q', 'origin', 'main'], { cwd: root, stdio: 'ignore', timeout: 15000 });
+} catch {} // Sin conexión se usa la última copia descargada
+for (const [i, file] of ['index.html', 'es/index.html'].entries()) {
+  let lab;
+  try {
+    lab = execFileSync('git', ['show', `origin/main:${file}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch { console.warn(`Aviso: no se pudo leer ${file} de la rama main, así que no se comparó con el directorio`); continue; }
+  const names = all(lab, /<h2>([\s\S]*?)<\/h2>/g).map(text).sort().join(', ');
+  expect(names === parsed[i].f.code.map((p) => p.name).sort().join(', '), `${file}: no lista los mismos proyectos open source que la rama main`);
 }
 expect(read('robots.txt').includes(`Sitemap: ${SITE}sitemap.xml`), 'robots.txt no indica el sitemap');
 

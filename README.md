@@ -14,6 +14,17 @@
 
 Portafolio con proyectos, casos de éxito, experiencia y reseñas de clientes. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
 
+## Las dos ramas
+
+| Rama | Sitio | Cómo se publica |
+| --- | --- | --- |
+| `portafolio` (esta) | [ggermo.dev](https://ggermo.dev/) | [A mano, en Cloudflare Pages](docs/seo-geo.md#publicar) |
+| [`main`](https://github.com/guillermo259/guillermo259.github.io/tree/main) | [lab.ggermo.dev](https://lab.ggermo.dev/), el directorio de proyectos open source | Sola, con cada push |
+
+> **No las fusiones entre sí.** Son dos sitios distintos y uno reemplazaría al otro.
+
+Para añadir un proyecto open source, agrégalo primero en `main` y súbelo. Después agrégalo aquí, en los dos HTML, y ejecuta `node scripts/seo.mjs`: avisa si los dos sitios no listan lo mismo.
+
 ## Qué incluye
 
 - **Dos idiomas.** Cada uno tiene su propia dirección. Al cambiar, la pantalla se borra y se vuelve a escribir.
@@ -48,7 +59,7 @@ Portafolio con proyectos, casos de éxito, experiencia y reseñas de clientes. P
 Es HTML, CSS y JavaScript sin dependencias ni compilación. Solo necesitas un servidor local:
 
 ```bash
-git clone https://github.com/guillermo259/guillermo259.github.io.git
+git clone -b portafolio https://github.com/guillermo259/guillermo259.github.io.git
 cd guillermo259.github.io
 python -m http.server 8080
 ```
@@ -71,7 +82,6 @@ llms.txt           Resumen para asistentes de IA (lo genera el script)
 _headers           Cabeceras de Cloudflare Pages
 scripts/seo.mjs    Genera y comprueba los datos para buscadores
 docs/              Guías
-lab/               Directorio de proyectos open source (lab.ggermo.dev)
 ```
 
 > Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro y ejecuta `node scripts/seo.mjs`.
@@ -83,7 +93,6 @@ lab/               Directorio de proyectos open source (lab.ggermo.dev)
 ## Guías
 
 - [SEO y GEO](docs/seo-geo.md): qué se hizo, cómo mantenerlo, cómo publicar y qué falta.
-- [Directorio open source](docs/lab.md): cómo añadir un proyecto y publicar `lab.ggermo.dev`.
 - [Reseñas de Google](docs/resenas-google.md): cómo mostrarlas en vivo.
 
 ## Créditos
