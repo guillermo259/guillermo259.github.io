@@ -12,7 +12,7 @@
 
 </div>
 
-Portafolio con proyectos, casos de éxito, experiencia y recomendaciones. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
+Portafolio con proyectos, casos de éxito, experiencia y reseñas de clientes. Parece un escritorio de terminal, pero se usa como cualquier página: con el ratón, con el dedo o, en la computadora, escribiendo comandos.
 
 ## Qué incluye
 
@@ -64,14 +64,25 @@ site/style.css     Estilos y temas
 site/main.js       Terminal, menú, idioma y formulario
 site/bg-terminal.js Fondo animado de la portada
 site/og*.png       Imágenes para compartir en redes
+404.html           Página de error
 sitemap.xml        Las dos páginas, para los buscadores
+robots.txt         Permisos para buscadores y asistentes de IA
+llms.txt           Resumen para asistentes de IA (lo genera el script)
+_headers           Cabeceras de Cloudflare Pages
+scripts/seo.mjs    Genera y comprueba los datos para buscadores
+docs/              Guías
 ```
 
-> Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro.
+> Los textos están en los dos archivos HTML. Si cambias uno, cambia también el otro y ejecuta `node scripts/seo.mjs`.
 >
 > La sección de artículos está desactivada. Para recuperarla, quita los comentarios que rodean la sección y su enlace del menú.
 >
-> Los productos y casos de JG Digital Studio enlazan a `https://jg-digital-studio.pages.dev`. Cuando la agencia estrene su dominio definitivo, reemplaza esa dirección en los dos archivos.
+> Los productos y casos de JG Digital Studio enlazan a `https://jg-digital-studio.pages.dev`. Cuando la agencia estrene su dominio definitivo, reemplaza esa dirección en los dos archivos y en `scripts/seo.mjs`.
+
+## Guías
+
+- [SEO y GEO](docs/seo-geo.md): qué se hizo, cómo mantenerlo, cómo publicar y qué falta.
+- [Reseñas de Google](docs/resenas-google.md): cómo mostrarlas en vivo.
 
 ## Créditos
 

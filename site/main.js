@@ -148,7 +148,7 @@ form.addEventListener('submit', (e) => {
   const text = [hello.replace('. quiero', '. Quiero'), $('#f-msg').value.trim()].filter(Boolean).join('\n\n');
   const url = `${form.action}?text=${encodeURIComponent(text)}`;
   window.open(url, '_blank', 'noopener');
-  const link = Object.assign(document.createElement('a'), { href: url, textContent: t('Open it here', 'Ábrelo aquí') });
+  const link = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener', textContent: t('Open it here', 'Ábrelo aquí') });
   $('#form-note').replaceChildren(t('WhatsApp did not open? ', '¿No se abrió WhatsApp? '), link, '.');
 });
 
@@ -163,7 +163,7 @@ const touch = matchMedia('(pointer: coarse)');
 const shell = $('#shell');
 const filesIn = (s) => $$('[data-file]', s).map((f) => f.dataset.file);
 // Section names work in both languages
-const ALIAS = { 'tech-stack': 'stack', tecnologias: 'stack', proyectos: 'projects', articulos: 'articles', changelog: 'articles', blog: 'articles', opiniones: 'reviews', recomendaciones: 'reviews', habilidades: 'skills', contacto: 'contact' };
+const ALIAS = { 'tech-stack': 'stack', tecnologias: 'stack', proyectos: 'projects', articulos: 'articles', changelog: 'articles', blog: 'articles', resenas: 'reviews', opiniones: 'reviews', recomendaciones: 'reviews', habilidades: 'skills', contacto: 'contact' };
 let here = sections[0];
 let past = [], cursor = 0;
 
@@ -340,11 +340,14 @@ const bgOptions = () => ({
   tint: getComputedStyle(document.documentElement).getPropertyValue('--brand').trim(),
   dpr: Math.min(devicePixelRatio, small.matches ? 1 : 1.5),
 });
-import('/site/bg-terminal.js').then(({ default: mount }) => {
+const idle = window.requestIdleCallback || ((run) => setTimeout(run, 200));
+const loaded = new Promise((done) => { if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true }); });
+loaded.then(() => new Promise((done) => idle(done))).then(() => import('/site/bg-terminal.js')).then(async ({ default: mount }) => {
   const canvas = document.createElement('canvas');
   $('#bg').append(canvas);
-  background = mount($('#bg'), bgOptions());
-  if (!background) canvas.remove();
+  background = await mount($('#bg'), bgOptions());
+  if (background) background.set(bgOptions()); // The theme may have changed while it loaded
+  else canvas.remove();
 }).catch(() => {}); // Without WebGL the hero keeps its plain background
 
 /* ---------- Themes ---------- */

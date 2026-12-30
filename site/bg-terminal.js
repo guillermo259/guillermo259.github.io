@@ -450,12 +450,12 @@ const compile = (gl, type, source) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
+  return shader;
 };
 
-const link = (gl, fragmentSource) => {
+// Compiling takes over a second on some computers. Start it here and ask for the
+// result only when it is ready, so the page never freezes.
+const link = async (gl, fragmentSource) => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
   const program = gl.createProgram();
@@ -465,6 +465,10 @@ const link = (gl, fragmentSource) => {
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  while (parallel && !gl.isContextLost() && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+    await new Promise(done => setTimeout(done, 50));
+  }
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     gl.deleteProgram(program);
     return null;
@@ -557,7 +561,7 @@ const read = ({
     dpr
   });
 
-export default function mount(host, options) {
+export default async function mount(host, options) {
   const containerRef = { current: host };
   const canvasRef = { current: host.querySelector('canvas') };
   const wakeRef = { current: null };
@@ -567,13 +571,14 @@ export default function mount(host, options) {
   const gl = canvas?.getContext('webgl2', {
     alpha: true,
     premultipliedAlpha: true,
+    // Skip it without a graphics card: drawing it by software freezes the page
+    failIfMajorPerformanceCaveat: true,
     antialias: false,
     depth: false,
     stencil: false
   });
   if (!container || !canvas || !gl) return null;
-  const cellShader = link(gl, CELL_FRAGMENT);
-  const mainShader = link(gl, MAIN_FRAGMENT);
+  const [cellShader, mainShader] = await Promise.all([link(gl, CELL_FRAGMENT), link(gl, MAIN_FRAGMENT)]);
   if (!cellShader || !mainShader) return null;
   const cu = cellShader.uniforms;
   const mu = mainShader.uniforms;

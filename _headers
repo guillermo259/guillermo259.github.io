@@ -1,0 +1,20 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/robots.txt
+  Cache-Control: public, max-age=300
+/llms.txt
+  Cache-Control: public, max-age=300
+/sitemap.xml
+  Cache-Control: public, max-age=300
+/site/jetbrains-mono.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# Only ggermo.dev appears in search engines
+https://gg.jg-local.com/*
+  X-Robots-Tag: noindex
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
