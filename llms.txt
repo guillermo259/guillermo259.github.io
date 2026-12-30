@@ -1,0 +1,52 @@
+# Guillermo Hernández
+
+> Portfolio of Guillermo Hernández, full-stack engineer in Doral, Florida. 8+ years building web apps, backend systems and technical SEO. See his projects.
+
+I help businesses grow through custom software, SEO and automation.
+
+- Role: Full-stack engineer, product builder and SEO strategist
+- Experience: 8+ years
+- Projects: 24+ completed
+- Focus: Frontend, UI/UX, performance
+- Location: Doral, Florida
+- Agency: co-founder of [JG Digital Studio](https://jg-digital-studio.pages.dev/)
+
+## Pages
+
+- [Portfolio in English](https://ggermo.dev/): profile, projects, tech stack, client reviews and contact
+- [Portafolio en español](https://ggermo.dev/es/): Portafolio de Guillermo Hernández, desarrollador full-stack en Doral, Florida. Más de 8 años creando apps web, backend y SEO técnico. Mira sus proyectos.
+
+## Products
+
+- [Servio](https://jg-digital-studio.pages.dev/proyectos/servio/): One platform for restaurants: orders, tables, QR menu, kitchen and payments. Price: $9.99 to $59.99/month. Free trial: 30 days.
+- [VineaHub](https://jg-digital-studio.pages.dev/proyectos/vineahub/): One platform for churches: members, volunteers, groups, events and child check-in. Trial: Free demo. Campuses: One or several.
+- [OpenTheo](https://jg-digital-studio.pages.dev/proyectos/opentheo/): An AI Bible study assistant that searches real sources before it answers. Price: Free. Languages: Spanish and English.
+
+## Client work
+
+- [Edwin Castro](https://jg-digital-studio.pages.dev/historias-de-exito/edwin-castro/): New website, SEO and a live launch for a pastor, author and life coach. Total users: +2,014%. Users from organic search: +668%.
+- [Presencia Viva](https://jg-digital-studio.pages.dev/historias-de-exito/presencia-viva/): Redesign and SEO that more than doubled the users arriving from Google. Users from Google: +115%. New users from Google: +109%.
+- [Dermatology clinic in Cali](https://jg-digital-studio.pages.dev/historias-de-exito/clinica-dermatologica-en-cali/): SEO for a clinic whose website only brought patients while it paid for ads. New users from organic search: +104%.
+
+## Open source
+
+- [Génesis](https://guillermo259.github.io/genesis/): An incremental game about terraforming Mars, made to play with one hand.
+- [Aurea Pax](https://guillermo259.github.io/Aurea-Pax/): A Roman city builder about roads, supply chains and a growing colony.
+- [StickerStats](https://guillermo259.github.io/ss/): Works out what it really costs to complete a sticker album.
+- [Planeta Lo-Fi](https://guillermo259.github.io/planetalofi/): A lo-fi radio that everyone hears at the same time, on a 3D globe.
+- [ChromaToken](https://guillermo259.github.io/chromatoken/): Turns a color palette into a design system ready for production.
+- [DeskWarp](https://github.com/guillermo259/DeskWarp/releases/latest): Turns any website into a desktop app with its own window and icon.
+- [JammmOptimizer](https://github.com/guillermo259/jammmoptimizer/releases/latest): Compresses whole image folders with a single command.
+- [localSkills](https://github.com/guillermo259/localSkills): Instructions that teach an AI agent to do a task step by step, without skipping anything.
+
+## Skills
+
+- Backend development: Microservices in Go, Node and Rust, API and gateway design, High-traffic processing, Database optimization
+- Frontend development: React 19 and signals, Tailwind CSS and design tokens, State architecture, Performance (Lighthouse 100)
+- SEO and growth: Technical SEO and server rendering, Web analytics and event tracking, Conversion rate optimization
+- Years of experience by tool: HTML 10, CSS 10, JavaScript 10, GitHub 10, TypeScript 8, React 7, WordPress 7, PHP 6, Next.js 5, Tailwind CSS 5, Stripe 5, Supabase 4, Flutter 4, Dokploy 2
+
+## Contact
+
+- WhatsApp: [+17866227875](https://wa.me/17866227875)
+- Email: guillermoH259@gmail.com
